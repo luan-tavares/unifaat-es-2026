@@ -1,0 +1,61 @@
+2026-11-29 20:14:28,429 - INFO - Iniciando o robô de processamento.
+2026-11-29 20:14:28,429 - INFO - Aluno adicionado à fila: LUCAS  RODRIGUES
+2026-11-29 20:14:28,430 - INFO - Aluno adicionado à fila: JULIA FERREIRA ALMEIDA
+2026-11-29 20:14:28,430 - INFO - Aluno adicionado à fila: Thiago Araujo
+2026-11-29 20:14:28,430 - INFO - Aluno adicionado à fila:   Igor RODRIGUES 
+2026-11-29 20:14:28,430 - INFO - Aluno adicionado à fila: sabrina carvalho
+2026-11-29 20:14:28,430 - INFO - Aluno adicionado à fila: QUEZIA  Ferreira
+2026-11-29 20:14:28,430 - INFO - Aluno adicionado à fila: Igor pereira Ribeiro
+2026-11-29 20:14:28,430 - INFO - Aluno adicionado à fila: CARLOS  Ferreira RODRIGUES
+2026-11-29 20:14:28,430 - INFO - Aluno adicionado à fila: Olivia RODRIGUES Ribeiro
+2026-11-29 20:14:28,430 - INFO - Aluno adicionado à fila: ana Oliveira
+2026-11-29 20:14:28,430 - INFO - Produtor finalizou o envio dos alunos.
+2026-11-29 20:14:28,433 - INFO - LUCAS  RODRIGUES | Média final: 1.72 | REPROVADO
+2026-11-29 20:14:28,433 - INFO - Tentando lançar nota de LUCAS  RODRIGUES no portal.
+2026-11-29 20:14:28,934 - INFO - Nota de LUCAS  RODRIGUES lançada com sucesso: 1.72
+2026-11-29 20:14:28,935 - INFO - JULIA FERREIRA ALMEIDA | Média final: 5.83 | REPROVADO
+2026-11-29 20:14:28,936 - INFO - Tentando lançar nota de JULIA FERREIRA ALMEIDA no portal.
+2026-11-29 20:14:28,936 - WARNING - Falha de rede ao lançar nota de JULIA FERREIRA ALMEIDA.
+2026-11-29 20:14:29,937 - INFO - Tentando lançar nota de JULIA FERREIRA ALMEIDA no portal.
+2026-11-29 20:14:30,438 - INFO - Nota de JULIA FERREIRA ALMEIDA lançada com sucesso: 5.83
+2026-11-29 20:14:30,438 - INFO - Thiago Araujo | Média final: 2.74 | REPROVADO
+2026-11-29 20:14:30,438 - INFO - Tentando lançar nota de Thiago Araujo no portal.
+2026-11-29 20:14:30,438 - WARNING - Falha de rede ao lançar nota de Thiago Araujo.
+2026-11-29 20:14:31,439 - INFO - Tentando lançar nota de Thiago Araujo no portal.
+2026-11-29 20:14:31,939 - INFO - Nota de Thiago Araujo lançada com sucesso: 2.74
+2026-11-29 20:14:31,940 - INFO - Igor RODRIGUES | Média final: 7.76 | APROVADO
+2026-11-29 20:14:31,940 - INFO - Tentando lançar nota de Igor RODRIGUES no portal.
+2026-11-29 20:14:31,940 - WARNING - Falha de rede ao lançar nota de Igor RODRIGUES.
+2026-11-29 20:14:32,940 - INFO - Tentando lançar nota de Igor RODRIGUES no portal.
+2026-11-29 20:14:33,441 - INFO - Nota de Igor RODRIGUES lançada com sucesso: 7.76
+2026-11-29 20:14:33,442 - INFO - sabrina carvalho | Média final: 5.89 | REPROVADO
+2026-11-29 20:14:33,443 - INFO - Tentando lançar nota de sabrina carvalho no portal.
+2026-11-29 20:14:33,943 - INFO - Nota de sabrina carvalho lançada com sucesso: 5.89
+2026-11-29 20:14:33,944 - INFO - QUEZIA  Ferreira | Média final: 5.82 | REPROVADO
+2026-11-29 20:14:33,944 - INFO - Tentando lançar nota de QUEZIA  Ferreira no portal.
+2026-11-29 20:14:33,944 - WARNING - Falha de rede ao lançar nota de QUEZIA  Ferreira.
+2026-11-29 20:14:34,945 - INFO - Tentando lançar nota de QUEZIA  Ferreira no portal.
+2026-11-29 20:14:35,446 - INFO - Nota de QUEZIA  Ferreira lançada com sucesso: 5.82
+2026-11-29 20:14:35,447 - INFO - Igor pereira Ribeiro | Média final: 4.69 | REPROVADO
+2026-11-29 20:14:35,448 - INFO - Tentando lançar nota de Igor pereira Ribeiro no portal.
+2026-11-29 20:14:35,449 - WARNING - Falha de rede ao lançar nota de Igor pereira Ribeiro.
+2026-11-29 20:14:36,450 - INFO - Tentando lançar nota de Igor pereira Ribeiro no portal.
+2026-11-29 20:14:36,450 - WARNING - Falha de rede ao lançar nota de Igor pereira Ribeiro.
+2026-11-29 20:14:37,451 - INFO - Tentando lançar nota de Igor pereira Ribeiro no portal.
+2026-11-29 20:14:37,952 - INFO - Nota de Igor pereira Ribeiro lançada com sucesso: 4.69
+2026-11-29 20:14:37,953 - INFO - CARLOS  Ferreira RODRIGUES | Média final: 4.57 | REPROVADO
+2026-11-29 20:14:37,953 - INFO - Tentando lançar nota de CARLOS  Ferreira RODRIGUES no portal.
+2026-11-29 20:14:38,453 - INFO - Nota de CARLOS  Ferreira RODRIGUES lançada com sucesso: 4.57
+2026-11-29 20:14:38,454 - INFO - Olivia RODRIGUES Ribeiro | Média final: 3.89 | REPROVADO
+2026-11-29 20:14:38,455 - INFO - Tentando lançar nota de Olivia RODRIGUES Ribeiro no portal.
+2026-11-29 20:14:38,956 - INFO - Nota de Olivia RODRIGUES Ribeiro lançada com sucesso: 3.89
+2026-11-29 20:14:38,957 - INFO - ana Oliveira | Média final: 3.98 | REPROVADO
+2026-11-29 20:14:38,958 - INFO - Tentando lançar nota de ana Oliveira no portal.
+2026-11-29 20:14:38,958 - WARNING - Falha de rede ao lançar nota de ana Oliveira.
+2026-11-29 20:14:39,959 - INFO - Tentando lançar nota de ana Oliveira no portal.
+2026-11-29 20:14:39,960 - WARNING - Falha de rede ao lançar nota de ana Oliveira.
+2026-11-29 20:14:40,960 - INFO - Tentando lançar nota de ana Oliveira no portal.
+2026-11-29 20:14:40,961 - WARNING - Falha de rede ao lançar nota de ana Oliveira.
+2026-11-29 20:14:40,961 - ERROR - Falha definitiva ao lançar nota de ana Oliveira após 3 tentativas.
+2026-11-29 20:14:40,961 - INFO - Processamento finalizado.
+2026-11-29 20:14:40,962 - INFO - Robô encerrado.

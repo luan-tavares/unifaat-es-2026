@@ -1,0 +1,27 @@
+def decimal_para_binario(numero):
+    if numero == 0:
+        return "0"
+
+    binario = ""
+    while numero > 0:
+        print(f'(Numero:) {numero} % 2')
+        resto = numero % 2
+        print(f'= (Resto:) {resto}')
+        print()
+
+        print(f'Str(Resto:): {str(resto)} + (Binário:) {binario}')
+        binario = str(resto) + binario
+        print(f'= (Binário:) {binario}')
+        print()
+
+        print(f'(Numero:) {numero} // 2')
+        numero = numero // 2
+        print(f'= (Numero:) {numero}')
+        print('-------------------------------------------------')
+        print()
+    return binario
+
+
+print(decimal_para_binario(45))   # 101101
+print(decimal_para_binario(10))   # 1010
+print(decimal_para_binario(65))   # 1000001 -> o "A" da tabela ASCII

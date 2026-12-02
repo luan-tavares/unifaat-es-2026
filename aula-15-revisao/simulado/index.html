@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulado · Aula 15 — Revisão</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/briefing.css">
+<script src="../../assets/tema.js"></script>
+<style>
+  .sim-bar{ position: sticky; top: 0; z-index: 5; display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+  .btn{ font: 700 .82rem var(--font-mono); letter-spacing:.06em; text-transform:uppercase; padding: 10px 16px; border-radius: 10px; border: 1.5px solid var(--accent-2); background: transparent; color: var(--accent-2); cursor:pointer; }
+  .btn:hover{ background: var(--accent-2); color: var(--on-solid); }
+  .btn.pri{ background: var(--accent-2); color: var(--on-solid); }
+  .nota{ margin-left:auto; font: 700 1rem var(--font-mono); color: var(--accent); }
+  .alt{ cursor:pointer; }
+  .alt.sel{ border-color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 10%, transparent); }
+  .alt.sel .ltr{ border-color: var(--accent-2); color: var(--accent-2); }
+  .corrigido .alt{ cursor:default; }
+  .alt.certa{ background: color-mix(in srgb, var(--accent-2) 12%, transparent); border-color: color-mix(in srgb, var(--accent-2) 55%, transparent); }
+  .alt.certa .ltr{ background: var(--accent-2); border-color: var(--accent-2); color: var(--on-solid); }
+  .alt.errada{ background: var(--warn-bg); border-color: var(--warn-border); }
+  .alt.errada .ltr{ background: var(--warn); border-color: var(--warn); color: var(--on-solid); }
+  .sim-res{ font-weight:700; }
+  .sim-res.ok{ color: var(--accent-2); }
+  .sim-res.no{ color: var(--warn); }
+  .resp{ padding: 4px 20px 16px; display:flex; flex-direction:column; gap:10px; }
+  .resp textarea{ width:100%; box-sizing:border-box; font: 1rem/1.55 var(--font-body); color: var(--ink); background: var(--bg); border: 1.5px solid var(--line-strong); border-radius: 10px; padding: 12px; resize: vertical; }
+  .resp .btn{ align-self:flex-start; }
+  .modelo{ padding: 14px 20px; border-top: 1px solid var(--line); background: var(--bg-raised); }
+  .modelo .rot{ margin:0 0 8px; font: 700 .72rem var(--font-mono); letter-spacing:.12em; text-transform:uppercase; color: var(--accent); }
+  [hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <a class="back" href="../../index.html">← Voltar</a>
+    <details class="toc" open><summary>Nesta página</summary><ol>
+      <li class="l1"><a href="#topo">Simulado</a></li>
+      <li class="l2"><a href="#objetivas">Questões objetivas</a></li>
+      <li class="l2"><a href="#dissertativas">Questões dissertativas</a></li>
+    </ol></details>
+  </aside>
+  <main class="doc">
+    <header class="cover" id="topo">
+      <p class="eyebrow">UNIFAAT · 2026.2 · Simulado para a prova</p>
+      <h1><span class="cn">15</span> - Simulado</h1>
+      <dl class="ficha">
+        <div><dt>Professor</dt><dd>Luan Tavares Lourenço</dd></div>
+        <div><dt>Disciplina</dt><dd>Engenharia de Software</dd></div>
+        <div><dt>Conteúdo</dt><dd>Aulas 07 a 14</dd></div>
+        <div><dt>Questões</dt><dd>20 objetivas e 7 dissertativas</dd></div>
+      </dl>
+    </header>
+    <p>Responda <strong>sem consultar</strong>. Nas objetivas, escolha uma alternativa por questão e clique em <strong>Corrigir</strong> no fim: o gabarito aparece junto com a sua nota. Nas dissertativas, <strong>escreva a resposta</strong> (nas contas, mostre o raciocínio) e só então abra a <strong>resposta-modelo</strong> para comparar. A resposta digitada não é salva nem enviada: fica só nesta página.</p>
+    <div class="sim-bar">
+      <button type="button" class="btn" id="embaralhar">Embaralhar alternativas</button>
+      <button type="button" class="btn pri" id="corrigir">Corrigir objetivas</button>
+      <button type="button" class="btn" id="refazer" hidden>Refazer</button>
+      <span id="prog" class="nota" style="font-weight:600"></span>
+      <span id="nota" class="nota"></span>
+    </div>
+    <h2 id="objetivas"><span class="hn">1</span>Questões objetivas</h2>
+<article class="questao sim" data-n="1"><h3><span class="qn">Questão 1</span></h3><p>Sobre a relação entre classe e objeto em Python, é correto afirmar que:</p><ol class="alts"><li class="alt" data-l="A"><span class="ltr">A</span><span class="txt">O objeto é o molde, e a classe é o dado criado a partir dele.</span></li><li class="alt" data-l="B"><span class="ltr">B</span><span class="txt">Cada classe só pode gerar um objeto, e por isso <code>ana</code> e <code>bruno</code> precisam de classes diferentes.</span></li><li class="alt" data-l="C" data-ok="1"><span class="ltr">C</span><span class="txt">A classe é o molde que define propriedades e métodos, e o objeto (instância) é o dado criado a partir dele, com os seus próprios valores.</span></li><li class="alt" data-l="D"><span class="ltr">D</span><span class="txt">Classe e objeto são sinônimos: a diferença é só o nome usado em cada linguagem.</span></li><li class="alt" data-l="E"><span class="ltr">E</span><span class="txt">O objeto só existe depois de criar uma <code>struct</code> em C, porque o Python não tem classes.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="2"><h3><span class="qn">Questão 2</span></h3><p>Em <code>ana.adicionar_nota(8)</code>, qual é o papel do parâmetro <code>self</code> dentro do método?</p><ol class="alts"><li class="alt" data-l="A"><span class="ltr">A</span><span class="txt">Ele guarda o valor 8 que foi passado na chamada.</span></li><li class="alt" data-l="B" data-ok="1"><span class="ltr">B</span><span class="txt">Ele aponta para o próprio objeto que chamou o método (<code>ana</code>), e por isso <code>self.notas</code> é a lista da Ana e não a de outro aluno.</span></li><li class="alt" data-l="C"><span class="ltr">C</span><span class="txt">Ele é uma palavra reservada que cria uma nova classe a cada chamada.</span></li><li class="alt" data-l="D"><span class="ltr">D</span><span class="txt">Ele aponta sempre para o primeiro objeto criado da classe.</span></li><li class="alt" data-l="E"><span class="ltr">E</span><span class="txt">Ele só é necessário em métodos que não têm retorno.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="3"><h3><span class="qn">Questão 3</span></h3><p>Sobre os modificadores de acesso em Python, é correto afirmar que:</p><ol class="alts"><li class="alt" data-l="A"><span class="ltr">A</span><span class="txt"><code>self._nome</code> é privado e o Python proíbe o acesso de fora, como o <code>private</code> do Java.</span></li><li class="alt" data-l="B"><span class="ltr">B</span><span class="txt"><code>self.__nome</code> é impossível de acessar de fora, sob qualquer circunstância.</span></li><li class="alt" data-l="C"><span class="ltr">C</span><span class="txt">O Python não tem nenhum recurso para restringir acesso, então o encapsulamento é impossível.</span></li><li class="alt" data-l="D" data-ok="1"><span class="ltr">D</span><span class="txt"><code>self._nome</code> é protegido apenas por convenção, e <code>self.__nome</code> é privado por renomeação (<em>name mangling</em>), o que dificulta mas não impede o acesso de quem conhece a regra.</span></li><li class="alt" data-l="E"><span class="ltr">E</span><span class="txt">Em Python, todo atributo é privado por padrão.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="4"><h3><span class="qn">Questão 4</span></h3><p>A classe <code>Filha</code> herda de <code>Mae</code> e sobrescreve o método <code>falar()</code>: o da <code>Mae</code> devolve "Mae" e o da <code>Filha</code> devolve "Filha". Um laço percorre a lista <code>[Mae(), Filha()]</code> e chama <code>falar()</code> em cada objeto. Qual é a saída e qual pilar ela ilustra?</p><ol class="alts"><li class="alt" data-l="A" data-ok="1"><span class="ltr">A</span><span class="txt"><code>Mae</code> e depois <code>Filha</code>, polimorfismo: a mesma chamada <code>falar()</code> produz comportamentos diferentes conforme o objeto que responde.</span></li><li class="alt" data-l="B"><span class="ltr">B</span><span class="txt"><code>Mae</code> e depois <code>Mae</code>, herança: a filha não pode alterar métodos da mãe.</span></li><li class="alt" data-l="C"><span class="ltr">C</span><span class="txt"><code>Filha</code> e depois <code>Filha</code>, encapsulamento: o método da filha esconde o da mãe.</span></li><li class="alt" data-l="D"><span class="ltr">D</span><span class="txt"><code>Mae</code> e depois <code>Filha</code>, encapsulamento: o método <code>falar</code> é privado.</span></li><li class="alt" data-l="E"><span class="ltr">E</span><span class="txt"><code>TypeError</code>, porque o Python não permite métodos com o mesmo nome em classes diferentes.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="5"><h3><span class="qn">Questão 5</span></h3><p>Uma <code>Turma</code> guarda um <code>Professor</code> e uma lista de <code>Aluno</code>. Sobre os relacionamentos e a herança, é correto afirmar que:</p><ol class="alts"><li class="alt" data-l="A"><span class="ltr">A</span><span class="txt"><code>Turma</code> deve herdar de <code>Professor</code>, porque os dois aparecem juntos no sistema.</span></li><li class="alt" data-l="B"><span class="ltr">B</span><span class="txt">A relação entre <code>Turma</code> e <code>Professor</code> é "é um", e por isso se usa herança.</span></li><li class="alt" data-l="C"><span class="ltr">C</span><span class="txt">A herança deve ser usada sempre que dois objetos se relacionam, para evitar repetir código.</span></li><li class="alt" data-l="D"><span class="ltr">D</span><span class="txt">O Python não permite que um objeto guarde outro objeto numa propriedade.</span></li><li class="alt" data-l="E" data-ok="1"><span class="ltr">E</span><span class="txt">A relação entre <code>Turma</code> e <code>Professor</code> é "tem um" (composição ou associação), e a herança é reservada para a relação "é um", como <code>Arquivo</code> é um <code>Item</code>.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="6"><h3><span class="qn">Questão 6</span></h3><p>Uma pilha começa vazia e recebe, em ordem, as operações: empilhar 1, empilhar 2, empilhar 3, desempilhar, empilhar 4, desempilhar. Qual é o conteúdo final da pilha (da base para o topo) e por que a pilha segue essa ordem?</p><ol class="alts"><li class="alt" data-l="A"><span class="ltr">A</span><span class="txt"><code>[1, 2, 3]</code>, porque a pilha é FIFO.</span></li><li class="alt" data-l="B" data-ok="1"><span class="ltr">B</span><span class="txt"><code>[1, 2]</code>, porque a pilha é LIFO: o último a entrar é o primeiro a sair (saíram o 3 e depois o 4).</span></li><li class="alt" data-l="C"><span class="ltr">C</span><span class="txt"><code>[4]</code>, porque desempilhar apaga tudo o que veio antes.</span></li><li class="alt" data-l="D"><span class="ltr">D</span><span class="txt"><code>[2, 3]</code>, porque a pilha remove sempre o primeiro elemento que entrou.</span></li><li class="alt" data-l="E"><span class="ltr">E</span><span class="txt"><code>[1, 4]</code>, porque o <code>desempilhar</code> retira o elemento do meio.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="7"><h3><span class="qn">Questão 7</span></h3><p>Um sistema precisa achar o cadastro de um aluno a partir do RA, entre milhões de registros, no menor número de passos. Qual estrutura nativa do Python é a mais adequada, e por quê?</p><ol class="alts"><li class="alt" data-l="A"><span class="ltr">A</span><span class="txt">A lista, porque a leitura por posição é O(1) e o RA funciona como posição.</span></li><li class="alt" data-l="B"><span class="ltr">B</span><span class="txt">A tupla, porque é imutável e portanto mais rápida para qualquer busca.</span></li><li class="alt" data-l="C"><span class="ltr">C</span><span class="txt">A lista ordenada, porque a busca por valor em lista é sempre O(1).</span></li><li class="alt" data-l="D" data-ok="1"><span class="ltr">D</span><span class="txt">O dicionário, porque a busca por chave é O(1): a função de <em>hash</em> indica direto onde o valor está, sem percorrer os itens.</span></li><li class="alt" data-l="E"><span class="ltr">E</span><span class="txt">A pilha, porque o último cadastro inserido é sempre o procurado.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="8"><h3><span class="qn">Questão 8</span></h3><p>Considere o código:</p>
+<pre class="code"><code>a = [1, 2]
+b = a
+b.append(3)
+c = a.copy()
+c.append(4)
+print(a, c, a is b, a is c)</code></pre>
+<p>Qual é a saída?</p><ol class="alts"><li class="alt" data-l="A"><span class="ltr">A</span><span class="txt"><code>[1, 2] [1, 2, 3, 4] False False</code></span></li><li class="alt" data-l="B"><span class="ltr">B</span><span class="txt"><code>[1, 2, 3] [1, 2, 3] True True</code></span></li><li class="alt" data-l="C" data-ok="1"><span class="ltr">C</span><span class="txt"><code>[1, 2, 3] [1, 2, 3, 4] True False</code></span></li><li class="alt" data-l="D"><span class="ltr">D</span><span class="txt"><code>[1, 2, 3, 4] [1, 2, 3, 4] True True</code></span></li><li class="alt" data-l="E"><span class="ltr">E</span><span class="txt"><code>[1, 2] [1, 2, 4] False False</code></span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="9"><h3><span class="qn">Questão 9</span></h3><p>A linha <code>print(arquivo.pai.pai.pai.nome)</code> viola qual regra do Object Calisthenics, e qual é a correção?</p><ol class="alts"><li class="alt" data-l="A" data-ok="1"><span class="ltr">A</span><span class="txt">A regra do <strong>um ponto por linha</strong> (Lei de Demeter): cada ponto a mais depende da estrutura interna de outro objeto; a correção é pedir ao vizinho direto, como <code>arquivo.disco()</code>.</span></li><li class="alt" data-l="B"><span class="ltr">B</span><span class="txt">A regra de <strong>não usar <code>else</code></strong>; a correção é reescrever com <code>elif</code>.</span></li><li class="alt" data-l="C"><span class="ltr">C</span><span class="txt">A regra da <strong>coleção de primeira classe</strong>; a correção é trocar a lista por uma tupla.</span></li><li class="alt" data-l="D"><span class="ltr">D</span><span class="txt">A regra das <strong>entidades pequenas</strong>; a correção é aumentar a classe para ter mais variáveis.</span></li><li class="alt" data-l="E"><span class="ltr">E</span><span class="txt">A regra da <strong>obsessão por primitivos</strong>; a correção é trocar o nome por um número.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="10"><h3><span class="qn">Questão 10</span></h3><p>Qual reescrita elimina o <code>else</code> da função abaixo, seguindo o Object Calisthenics?</p>
+<pre class="code"><code>def situacao(media):
+    if media &gt;= 6:
+        resultado = "aprovado"
+    else:
+        resultado = "reprovado"
+    return resultado</code></pre><ol class="alts"><li class="alt" data-l="A"><span class="ltr">A</span><span class="txt">Trocar o <code>else</code> por <code>elif media &lt; 6:</code>, mantendo a estrutura.</span></li><li class="alt" data-l="B"><span class="ltr">B</span><span class="txt">Aninhar o <code>if</code> dentro de outro <code>if</code>, para o <code>else</code> ficar implícito.</span></li><li class="alt" data-l="C"><span class="ltr">C</span><span class="txt">Criar uma segunda função com o mesmo nome, porque o Python aceita sobrecarga.</span></li><li class="alt" data-l="D"><span class="ltr">D</span><span class="txt">Tirar o <code>return</code> e imprimir o resultado com <code>print</code>.</span></li><li class="alt" data-l="E" data-ok="1"><span class="ltr">E</span><span class="txt">Definir o valor padrão antes do <code>if</code> (<code>resultado = "reprovado"</code>) e deixar o <code>if</code> só sobrescrever quando <code>media &gt;= 6</code>, ou usar retornos antecipados.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="11"><h3><span class="qn">Questão 11</span></h3><p>Qual é a diferença entre <code>sudo apt update</code> e <code>sudo apt upgrade</code>, e em que ordem devem ser usados?</p><ol class="alts"><li class="alt" data-l="A"><span class="ltr">A</span><span class="txt">São sinônimos: ambos instalam as versões novas dos programas.</span></li><li class="alt" data-l="B" data-ok="1"><span class="ltr">B</span><span class="txt">O <code>update</code> atualiza a lista (o catálogo) de pacotes disponíveis, sem alterar programas; o <code>upgrade</code> instala as versões novas dos pacotes já instalados. Primeiro <code>update</code>, depois <code>upgrade</code>.</span></li><li class="alt" data-l="C"><span class="ltr">C</span><span class="txt">O <code>upgrade</code> atualiza o catálogo, e o <code>update</code> instala as versões novas; a ordem é indiferente.</span></li><li class="alt" data-l="D"><span class="ltr">D</span><span class="txt">O <code>update</code> remove os pacotes antigos, e o <code>upgrade</code> baixa o Ubuntu inteiro de novo.</span></li><li class="alt" data-l="E"><span class="ltr">E</span><span class="txt">O <code>update</code> só funciona no Windows, e o <code>upgrade</code> só no Linux.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="12"><h3><span class="qn">Questão 12</span></h3><p>Ao tentar rodar <code>pip install requests</code> no Python do sistema do Ubuntu, aparece <code>externally-managed-environment</code>. Para trabalhar corretamente, o que se deve fazer, e o que vai para o Git?</p><ol class="alts"><li class="alt" data-l="A"><span class="ltr">A</span><span class="txt">Rodar <code>sudo chmod 777</code> no Python do sistema e repetir o comando; a pasta <code>.venv</code> vai para o Git.</span></li><li class="alt" data-l="B"><span class="ltr">B</span><span class="txt">Desinstalar o Python do sistema; o <code>requirements.txt</code> não vai para o Git.</span></li><li class="alt" data-l="C"><span class="ltr">C</span><span class="txt">Usar <code>pip</code> com <code>sudo</code> para sobrescrever; vai para o Git a pasta <code>.venv</code> inteira.</span></li><li class="alt" data-l="D" data-ok="1"><span class="ltr">D</span><span class="txt">Criar e ativar um ambiente virtual (<code>python3 -m venv .venv</code> e <code>source .venv/bin/activate</code>) e instalar dentro dele; o <code>requirements.txt</code> (a receita) vai para o Git e a <code>.venv</code> (o prato pronto) vai para o <code>.gitignore</code>.</span></li><li class="alt" data-l="E"><span class="ltr">E</span><span class="txt">Trocar de distro, porque o <code>pip</code> só funciona no Arch; nada vai para o Git.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="13"><h3><span class="qn">Questão 13</span></h3><p>Um arquivo aparece no <code>ls -la</code> com as permissões <code>-rwxr-x---</code>. Qual é o modo numérico equivalente e quem pode fazer o quê?</p><ol class="alts"><li class="alt" data-l="A"><span class="ltr">A</span><span class="txt"><code>705</code>: o dono lê e executa, e o resto pode escrever.</span></li><li class="alt" data-l="B"><span class="ltr">B</span><span class="txt"><code>570</code>: o grupo tem tudo, e o dono não escreve.</span></li><li class="alt" data-l="C" data-ok="1"><span class="ltr">C</span><span class="txt"><code>750</code>: o dono lê, escreve e executa (4+2+1=7); o grupo lê e executa (4+1=5); os outros não têm nenhuma permissão (0).</span></li><li class="alt" data-l="D"><span class="ltr">D</span><span class="txt"><code>755</code>: dono, grupo e outros leem e executam.</span></li><li class="alt" data-l="E"><span class="ltr">E</span><span class="txt"><code>640</code>: o dono lê e escreve, e o grupo só lê.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="14"><h3><span class="qn">Questão 14</span></h3><p>Um arquivo está com modo <code>644</code>. Depois de <code>chmod u+x arquivo</code>, qual é o novo modo, em número e em letras?</p><ol class="alts"><li class="alt" data-l="A" data-ok="1"><span class="ltr">A</span><span class="txt"><code>744</code>, ou <code>rwxr--r--</code>: o dono ganhou o <code>x</code> (6+1=7), e grupo e outros ficaram como estavam.</span></li><li class="alt" data-l="B"><span class="ltr">B</span><span class="txt"><code>755</code>, ou <code>rwxr-xr-x</code>: todos ganharam o <code>x</code>.</span></li><li class="alt" data-l="C"><span class="ltr">C</span><span class="txt"><code>654</code>, ou <code>rw-r-xr--</code>: o grupo ganhou o <code>x</code>.</span></li><li class="alt" data-l="D"><span class="ltr">D</span><span class="txt"><code>645</code>, ou <code>rw-r--r-x</code>: os outros ganharam o <code>x</code>.</span></li><li class="alt" data-l="E"><span class="ltr">E</span><span class="txt"><code>444</code>, ou <code>r--r--r--</code>: o dono perdeu a escrita.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="15"><h3><span class="qn">Questão 15</span></h3><p>Depois de rodar um comando com <code>sudo</code>, os arquivos da pasta <code>projetos</code> ficaram com o root como dono, e o usuário <code>maria</code> não consegue editá-los. Qual comando devolve o dono e o grupo <code>maria</code> em tudo dentro da pasta?</p><ol class="alts"><li class="alt" data-l="A"><span class="ltr">A</span><span class="txt"><code>chmod -R maria:maria projetos</code></span></li><li class="alt" data-l="B"><span class="ltr">B</span><span class="txt"><code>sudo chmod 600 projetos</code></span></li><li class="alt" data-l="C"><span class="ltr">C</span><span class="txt"><code>sudo usermod -aG maria projetos</code></span></li><li class="alt" data-l="D"><span class="ltr">D</span><span class="txt"><code>chown projetos maria:maria</code></span></li><li class="alt" data-l="E" data-ok="1"><span class="ltr">E</span><span class="txt"><code>sudo chown -R maria:maria projetos</code></span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="16"><h3><span class="qn">Questão 16</span></h3><p>Um aluno clona direto o repositório do professor e tenta <code>git push</code> no <code>main</code>, mas o GitHub recusa com erro 403. Qual é a forma correta de contribuir, e qual é a diferença entre fork e clone?</p><ol class="alts"><li class="alt" data-l="A"><span class="ltr">A</span><span class="txt">Pedir a senha do professor; fork e clone são o mesmo comando com nomes diferentes.</span></li><li class="alt" data-l="B" data-ok="1"><span class="ltr">B</span><span class="txt">Fazer um fork (copia o repositório do professor para a sua conta, no GitHub), clonar o seu fork, trabalhar em uma branch própria e abrir um Pull Request; o fork acontece no GitHub entre contas, e o clone, entre o GitHub e a máquina.</span></li><li class="alt" data-l="C"><span class="ltr">C</span><span class="txt">Apagar a pasta e clonar de novo até o push ser aceito.</span></li><li class="alt" data-l="D"><span class="ltr">D</span><span class="txt">Usar <code>git push --force</code>, que ignora a permissão do repositório.</span></li><li class="alt" data-l="E"><span class="ltr">E</span><span class="txt">Fazer <code>git pull</code> no <code>main</code> do professor, que envia as alterações em vez de baixá-las.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="17"><h3><span class="qn">Questão 17</span></h3><p>Sobre o Pull Request (PR), é correto afirmar que:</p><ol class="alts"><li class="alt" data-l="A"><span class="ltr">A</span><span class="txt">É um comando do Git, o <code>git pull-request</code>, que envia o código direto ao <code>main</code> do professor.</span></li><li class="alt" data-l="B"><span class="ltr">B</span><span class="txt">É o mesmo que o <code>git merge</code>: ele junta os galhos assim que é aberto.</span></li><li class="alt" data-l="C"><span class="ltr">C</span><span class="txt">É o <code>git clone</code> de um repositório que não é seu.</span></li><li class="alt" data-l="D" data-ok="1"><span class="ltr">D</span><span class="txt">É um recurso do GitHub, e não do Git: um pedido para que o dono do repositório puxe o seu galho; não altera nada sozinho, e os novos commits enviados ao mesmo galho entram no mesmo PR.</span></li><li class="alt" data-l="E"><span class="ltr">E</span><span class="txt">É criado automaticamente pelo <code>git push</code> em qualquer repositório.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="18"><h3><span class="qn">Questão 18</span></h3><p>Quais são os papéis dos remotes <code>origin</code> e <code>upstream</code> em um repositório clonado a partir de um fork, e qual comando traz as aulas novas do professor sem criar commit de merge?</p><ol class="alts"><li class="alt" data-l="A"><span class="ltr">A</span><span class="txt"><code>origin</code> é o professor e <code>upstream</code> é o seu fork; o comando é <code>git push --force upstream main</code>.</span></li><li class="alt" data-l="B"><span class="ltr">B</span><span class="txt">Os dois apontam para o seu fork; o comando é <code>git clone upstream</code>.</span></li><li class="alt" data-l="C" data-ok="1"><span class="ltr">C</span><span class="txt"><code>origin</code> é o seu fork (onde se escreve, com <code>push</code>) e <code>upstream</code> é o repositório do professor (de onde se lê, com <code>pull</code>); o comando é <code>git pull --ff-only upstream main</code>.</span></li><li class="alt" data-l="D"><span class="ltr">D</span><span class="txt"><code>origin</code> é a sua máquina e <code>upstream</code> é o GitHub; o comando é <code>git fork upstream</code>.</span></li><li class="alt" data-l="E"><span class="ltr">E</span><span class="txt">Os dois apontam para o professor; o comando é <code>git remote remove origin</code>.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="19"><h3><span class="qn">Questão 19</span></h3><p>Sobre stack e heap, e sobre primitivos e referências, é correto afirmar que:</p><ol class="alts"><li class="alt" data-l="A"><span class="ltr">A</span><span class="txt">O heap guarda os frames das chamadas de função, e a stack guarda os objetos de vida longa.</span></li><li class="alt" data-l="B"><span class="ltr">B</span><span class="txt">A stack e o heap são a mesma região de memória, com nomes diferentes em cada linguagem.</span></li><li class="alt" data-l="C"><span class="ltr">C</span><span class="txt">Uma referência guarda o valor do objeto dentro da própria variável, e por isso <code>b = a</code> copia o objeto inteiro.</span></li><li class="alt" data-l="D"><span class="ltr">D</span><span class="txt">O heap da memória é a estrutura de dados <em>heap</em> (árvore de prioridade), usada para organizar a stack.</span></li><li class="alt" data-l="E" data-ok="1"><span class="ltr">E</span><span class="txt">A stack guarda os frames das chamadas (parâmetros e variáveis locais) e o frame some quando a função retorna; o heap guarda os objetos, acessados por endereço, e uma referência é uma variável na stack que guarda o endereço de um objeto no heap.</span></li></ol><p class="coment sim-res" hidden></p></article>
+<article class="questao sim" data-n="20"><h3><span class="qn">Questão 20</span></h3><p>Considere o código:</p>
+<pre class="code"><code>def soma(n):
+    if n == 0:
+        return 0
+    return n + soma(n - 1)
+print(soma(3))</code></pre>
+<p>Qual é a relação entre a call stack e a estrutura de dados pilha, e em que ordem as chamadas terminam?</p><ol class="alts"><li class="alt" data-l="A" data-ok="1"><span class="ltr">A</span><span class="txt">Cada chamada empilha um frame e cada retorno desempilha: a regra é LIFO, então as chamadas entram na ordem <code>soma(3)</code>, <code>soma(2)</code>, <code>soma(1)</code>, <code>soma(0)</code> e terminam no inverso, <code>soma(0)</code> primeiro, e o resultado é 6.</span></li><li class="alt" data-l="B"><span class="ltr">B</span><span class="txt">A call stack é uma fila (FIFO): <code>soma(3)</code> termina primeiro e <code>soma(0)</code> por último.</span></li><li class="alt" data-l="C"><span class="ltr">C</span><span class="txt">A call stack não tem relação com a pilha, porque funções ficam no heap, e as chamadas terminam em ordem aleatória.</span></li><li class="alt" data-l="D"><span class="ltr">D</span><span class="txt">Todas as chamadas terminam ao mesmo tempo, porque o Python executa a recursão em paralelo.</span></li><li class="alt" data-l="E"><span class="ltr">E</span><span class="txt">Sem o <code>if n == 0</code>, a pilha esvaziaria sozinha e o resultado seria 0.</span></li></ol><p class="coment sim-res" hidden></p></article>
+    <h2 id="dissertativas"><span class="hn">2</span>Questões dissertativas</h2>
+<article class="questao dis"><h3><span class="qn">Dissertativa 1</span></h3><p>Explique os três pilares da orientação a objetos e dê um exemplo de cada.</p><div class="resp"><textarea rows="5" placeholder="Escreva a sua resposta aqui, antes de ver o modelo..." aria-label="Resposta da dissertativa 1"></textarea><button type="button" class="btn ver">Ver resposta-modelo</button></div><div class="modelo" hidden><p class="rot">Resposta-modelo</p><p>o <strong>encapsulamento</strong> agrupa dados e métodos e controla o acesso (a <code>Conta</code> com <code>__saldo</code> privado e o método <code>sacar()</code>, de modo que a classe pode mudar por dentro sem quebrar quem a usa). A <strong>herança</strong> reaproveita e especializa, na relação "é um" (<code>Arquivo</code> e <code>Pasta</code> herdam de <code>Item</code>). O <strong>polimorfismo</strong> é a mesma chamada com comportamentos diferentes (<code>tamanho()</code> do arquivo devolve os bytes, o da pasta soma os filhos, sem <code>if</code> perguntando o tipo). Nos três há <strong>abstração</strong>: recortar o essencial e ignorar o detalhe.</p></div></article>
+<article class="questao dis"><h3><span class="qn">Dissertativa 2</span></h3><p>Compare pilha e fila: regra, comandos, um exemplo de cada e o custo das operações.</p><div class="resp"><textarea rows="5" placeholder="Escreva a sua resposta aqui, antes de ver o modelo..." aria-label="Resposta da dissertativa 2"></textarea><button type="button" class="btn ver">Ver resposta-modelo</button></div><div class="modelo" hidden><p class="rot">Resposta-modelo</p><p>a <strong>pilha</strong> é LIFO (último a entrar, primeiro a sair), com empilhar e desempilhar numa ponta só (Ctrl+Z, pilha de chamadas); as operações no topo são O(1) e ler o fundo é O(n). A <strong>fila</strong> é FIFO (primeiro a entrar, primeiro a sair), com enfileirar no fim e desenfileirar no começo (fila de impressão); com <code>deque</code> as duas pontas são O(1), enquanto <code>lista.pop(0)</code> seria O(n) porque desloca todos os itens.</p></div></article>
+<article class="questao dis"><h3><span class="qn">Dissertativa 3</span></h3><p>Por que se roda <code>apt update</code> antes de <code>apt upgrade</code>, e como o <code>apt</code> sabe que um pacote mudou sem abrir cada programa?</p><div class="resp"><textarea rows="5" placeholder="Escreva a sua resposta aqui, antes de ver o modelo..." aria-label="Resposta da dissertativa 3"></textarea><button type="button" class="btn ver">Ver resposta-modelo</button></div><div class="modelo" hidden><p class="rot">Resposta-modelo</p><p>o <code>update</code> baixa o <strong>catálogo</strong> (índices com versão e hash de cada pacote, assinados); sem ele o <code>apt</code> enxerga a lista antiga e não sabe que há versão nova. Se o hash de um índice mudou, algum pacote foi atualizado; o <code>apt</code> compara a versão listada com a instalada. O <code>upgrade</code> baixa só os pacotes com versão nova e <strong>confere o hash</strong> de cada arquivo: se não bater, o arquivo está corrompido ou adulterado e a instalação é recusada.</p></div></article>
+<article class="questao dis"><h3><span class="qn">Dissertativa 4</span></h3><p>Um arquivo <code>rw-r--r--</code> precisa virar um script que o <strong>dono</strong> e o <strong>grupo</strong> executam, e do qual os <strong>outros</strong> não podem nem ler. Dê o modo final em número e dois comandos <code>chmod</code> possíveis.</p><div class="resp"><textarea rows="5" placeholder="Escreva a sua resposta aqui, antes de ver o modelo..." aria-label="Resposta da dissertativa 4"></textarea><button type="button" class="btn ver">Ver resposta-modelo</button></div><div class="modelo" hidden><p class="rot">Resposta-modelo</p><p>estado inicial 644. Final desejado: dono <code>rwx</code> (7), grupo <code>r-x</code> (5), outros <code>---</code> (0), ou seja <strong>750</strong>. Numérico: <code>chmod 750 arquivo</code>. Simbólico: <code>chmod u+x,g+x,o-r arquivo</code> (dono 6+1=7; grupo 4+1=5; outros 4-4=0).</p></div></article>
+<article class="questao dis"><h3><span class="qn">Dissertativa 5</span></h3><p>Explique o caminho do fork ao Pull Request e diga por que não se dá <code>push</code> direto no repositório do professor.</p><div class="resp"><textarea rows="5" placeholder="Escreva a sua resposta aqui, antes de ver o modelo..." aria-label="Resposta da dissertativa 5"></textarea><button type="button" class="btn ver">Ver resposta-modelo</button></div><div class="modelo" hidden><p class="rot">Resposta-modelo</p><p>o repositório é do professor e só ele (e colaboradores) escreve; um <code>push</code> direto toma erro 403. O aluno faz o <strong>fork</strong> no GitHub (cópia na sua conta, com permissão de escrita), <strong>clona</strong> o seu fork (<code>origin</code>), cadastra o do professor como <code>upstream</code> (só leitura) e faz o <strong>sync</strong> com <code>git pull --ff-only upstream main</code>. Cria uma branch (<code>git switch -c RA-tf-NN</code>), commita, envia ao <strong>seu</strong> fork (<code>git push -u origin RA-tf-NN</code>) e abre o <strong>Pull Request</strong> no GitHub: um pedido para o professor puxar aquele galho. O PR não é comando do Git, não altera nada sozinho e, na disciplina, é a entrega e nunca é mesclado.</p></div></article>
+<article class="questao dis"><h3><span class="qn">Dissertativa 6</span></h3><p>O trecho abaixo viola uma regra do Object Calisthenics. Diga qual e explique, em palavras, como corrigir (não é preciso reescrever o código).</p>
+<pre class="code"><code>def liberar(existe, pago):
+    if existe:
+        if pago:
+            return "liberado"
+    return "negado"</code></pre><div class="resp"><textarea rows="5" placeholder="Escreva a sua resposta aqui, antes de ver o modelo..." aria-label="Resposta da dissertativa 6"></textarea><button type="button" class="btn ver">Ver resposta-modelo</button></div><div class="modelo" hidden><p class="rot">Resposta-modelo</p><p>viola o <strong>ponto 1</strong> (um nível de indentação por método): os <code>if</code> aninhados formam o <strong>código hadouken</strong>. A correção é o <strong><em>fail first</strong></em>: testar primeiro o que está errado e <strong>sair cedo</strong> (<code>if not existe: return "negado"</code>, depois o mesmo para <code>pago</code>), deixando o caminho feliz no fim, no nível 1. De quebra, não há <code>else</code> em nenhum dos dois, o que também respeita o <strong>ponto 2</strong>.</p></div></article>
+<article class="questao dis"><h3><span class="qn">Dissertativa 7</span></h3><p>Explique a diferença entre stack e heap, onde ficam um primitivo e uma referência, e como a call stack se liga à estrutura de dados pilha.</p><div class="resp"><textarea rows="5" placeholder="Escreva a sua resposta aqui, antes de ver o modelo..." aria-label="Resposta da dissertativa 7"></textarea><button type="button" class="btn ver">Ver resposta-modelo</button></div><div class="modelo" hidden><p class="rot">Resposta-modelo</p><p>a <strong>stack</strong> guarda os frames das chamadas (parâmetros e variáveis locais), é LIFO e cada frame some quando a função termina; o <strong>heap</strong> guarda os objetos, acessados por endereço, e um objeto vive enquanto houver referência para ele. O <strong>primitivo</strong> guarda o valor na própria variável (na stack); a <strong>referência</strong> é uma variável na stack com o <strong>endereço</strong> de um objeto no heap, e por isso <code>b = a</code> cria dois nomes para o mesmo objeto. A <strong>call stack é a estrutura pilha aplicada às chamadas</strong>: chamar empilha um frame, retornar desempilha, o topo é a função em execução e a última chamada é a primeira a terminar (por isso a recursão sem parada estoura a pilha).</p></div></article>
+  </main>
+</div>
+<script src="../../assets/briefing.js"></script>
+<script>
+(function(){
+  var $ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var corrigido = false;
+
+  $('.questao.sim').forEach(function(q){
+    $('.alt', q).forEach(function(a){
+      a.addEventListener('click', function(){
+        if(corrigido) return;
+        $('.alt', q).forEach(function(x){ x.classList.remove('sel'); });
+        a.classList.add('sel');
+        atualiza();
+      });
+    });
+  });
+
+  function atualiza(){
+    var r = $('.questao.sim .alt.sel').length;
+    document.getElementById('prog').textContent = r + ' de ' + $('.questao.sim').length + ' respondidas';
+  }
+
+  function corrigir(){
+    corrigido = true;
+    var acertos = 0, total = 0;
+    $('.questao.sim').forEach(function(q){
+      total++;
+      q.classList.add('corrigido');
+      var sel = $('.alt.sel', q)[0];
+      var certa = $('.alt[data-ok]', q)[0];
+      var res = $('.sim-res', q)[0];
+      certa.classList.add('certa');
+      res.hidden = false;
+      if(sel && sel === certa){
+        acertos++;
+        res.className = 'coment sim-res ok';
+        res.textContent = 'Correto: alternativa ' + certa.querySelector('.ltr').textContent + '.';
+        return;
+      }
+      if(sel) sel.classList.add('errada');
+      res.className = 'coment sim-res no';
+      res.textContent = (sel ? 'Errou' : 'Em branco') + '. A resposta certa é a alternativa ' + certa.querySelector('.ltr').textContent + '.';
+    });
+    var n = document.getElementById('nota');
+    n.textContent = acertos + ' / ' + total + ' (' + (acertos * 10 / total).toFixed(1).replace('.', ',') + ' de 10)';
+    document.getElementById('corrigir').hidden = true;
+    document.getElementById('refazer').hidden = false;
+    var primeira = document.querySelector('.questao.sim');
+    if(primeira) scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function embaralha(){
+    $('.questao.sim').forEach(function(q){
+      var ol = $('.alts', q)[0];
+      var li = $('.alt', ol);
+      for(var i = li.length - 1; i > 0; i--){
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = li[i]; li[i] = li[j]; li[j] = t;
+      }
+      li.forEach(function(a, k){
+        ol.appendChild(a);
+        a.querySelector('.ltr').textContent = 'ABCDE'.charAt(k);
+      });
+    });
+  }
+
+  document.getElementById('corrigir').addEventListener('click', corrigir);
+  document.getElementById('refazer').addEventListener('click', function(){ location.reload(); });
+  document.getElementById('embaralhar').addEventListener('click', function(){
+    if(corrigido) return;
+    embaralha();
+  });
+
+  $('.questao.dis').forEach(function(q){
+    var b = $('.ver', q)[0], m = $('.modelo', q)[0];
+    b.addEventListener('click', function(){
+      m.hidden = !m.hidden;
+      b.textContent = m.hidden ? 'Ver resposta-modelo' : 'Esconder resposta-modelo';
+    });
+  });
+  atualiza();
+})();
+</script>
+</body>
+</html>

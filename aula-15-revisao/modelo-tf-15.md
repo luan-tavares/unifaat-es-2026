@@ -44,17 +44,17 @@ E) Ele só é necessário em métodos que não têm retorno.
 
 ### Questão 3
 
-Sobre os modificadores de acesso em Python, é correto afirmar que:
+Sobre o encapsulamento, é correto afirmar que:
 
-A) `self._nome` é privado e o Python proíbe o acesso de fora, como o `private` do Java.
+A) É a técnica de deixar todos os dados públicos para que qualquer classe possa alterá-los.
 
-B) `self.__nome` é impossível de acessar de fora, sob qualquer circunstância.
+B) É o mesmo que herança: a classe filha recebe tudo o que a mãe tem.
 
-C) O Python não tem nenhum recurso para restringir acesso, então o encapsulamento é impossível.
+C) Serve para que o mesmo método se comporte de formas diferentes conforme o objeto que responde.
 
-D) `self._nome` é protegido apenas por convenção, e `self.__nome` é privado por renomeação (*name mangling*), o que dificulta mas não impede o acesso de quem conhece a regra.
+D) Agrupa os dados e os métodos que trabalham com eles e controla o acesso: o detalhe interno fica privado, o serviço fica público, e a classe pode mudar por dentro sem quebrar quem a usa.
 
-E) Em Python, todo atributo é privado por padrão.
+E) Só faz sentido quando existe uma interface, e sem ela nenhum dado pode ficar privado.
 
 **Sua resposta:** (uma letra, de A a E)
 
@@ -124,26 +124,17 @@ E) A pilha, porque o último cadastro inserido é sempre o procurado.
 
 ### Questão 8
 
-Considere o código:
-```python
-a = [1, 2]
-b = a
-b.append(3)
-c = a.copy()
-c.append(4)
-print(a, c, a is b, a is c)
-```
-Qual é a saída?
+Duas variáveis, `a` e `b`, apontam para a mesma lista (`b = a`), e depois um item é acrescentado usando a variável `b`. O que se vê ao consultar `a`, e por quê?
 
-A) `[1, 2] [1, 2, 3, 4] False False`
+A) `a` não muda, porque cada variável guarda uma cópia independente da lista.
 
-B) `[1, 2, 3] [1, 2, 3] True True`
+B) `a` não muda, porque listas são tipos primitivos e primitivos são sempre copiados.
 
-C) `[1, 2, 3] [1, 2, 3, 4] True False`
+C) `a` também mostra o item novo: as duas variáveis guardam o mesmo endereço, e existe um só objeto (a lista) no heap.
 
-D) `[1, 2, 3, 4] [1, 2, 3, 4] True True`
+D) `a` passa a ficar vazia, porque a lista foi movida para `b`.
 
-E) `[1, 2] [1, 2, 4] False False`
+E) O programa para com erro, porque duas variáveis não podem apontar para o mesmo objeto.
 
 **Sua resposta:** (uma letra, de A a E)
 
@@ -179,7 +170,7 @@ A) Trocar o `else` por `elif media < 6:`, mantendo a estrutura.
 
 B) Aninhar o `if` dentro de outro `if`, para o `else` ficar implícito.
 
-C) Criar uma segunda função com o mesmo nome, porque o Python aceita sobrecarga.
+C) Criar uma segunda função só para o caso reprovado e chamar as duas em sequência.
 
 D) Tirar o `return` e imprimir o resultado com `print`.
 

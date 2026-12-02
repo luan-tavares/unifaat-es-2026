@@ -86,34 +86,16 @@
     <table class="data-table">
       <thead><tr><th>pilar</th><th>em uma frase</th><th>abstração embutida</th><th>exemplo</th></tr></thead>
       <tbody>
-        <tr><td><strong>Encapsulamento</strong></td><td>agrupar dados e métodos e <strong>controlar o acesso</strong></td><td>interface x implementação</td><td><code>mover_para()</code> por fora, <code>__filhos</code> por dentro</td></tr>
+        <tr><td><strong>Encapsulamento</strong></td><td>agrupar dados e métodos e <strong>controlar o acesso</strong> (privado por dentro, público por fora)</td><td>interface x implementação</td><td><code>sacar()</code> por fora, <code>__saldo</code> por dentro</td></tr>
         <tr><td><strong>Herança</strong></td><td>reaproveitar e especializar: <strong>"é um"</strong></td><td>geral x específico</td><td><code>Pasta</code> e <code>Arquivo</code> herdam de <code>Item</code></td></tr>
         <tr><td><strong>Polimorfismo</strong></td><td><strong>mesma chamada</strong>, comportamentos diferentes</td><td>o que se pede x como é feito</td><td><code>tamanho()</code> do arquivo e da pasta</td></tr>
       </tbody>
     </table>
-    <p class="payoff"><strong>Abstrair</strong> é recortar o essencial e ignorar o detalhe. Na <strong>interface</strong>, ela aparece <strong>nua</strong>.</p>
-  </section>
-
-  <!-- 5 · encapsulamento -->
-  <section class="slide" data-eyebrow="OO · encapsulamento">
-    <h2>Quem pode ver o quê: <span class="accent">modificadores de acesso</span></h2>
-    <table class="data-table">
-      <thead><tr><th>nível</th><th>quem acessa</th><th>Java</th><th>Python</th></tr></thead>
-      <tbody>
-        <tr><td><strong>público</strong></td><td>qualquer um</td><td><code>public</code></td><td><code>self.nome</code></td></tr>
-        <tr><td><strong>protegido</strong></td><td>a classe e as filhas</td><td><code>protected</code></td><td><code>self._nome</code>: <strong>só convenção</strong></td></tr>
-        <tr><td><strong>privado</strong></td><td>só a classe</td><td><code>private</code></td><td><code>self.__nome</code>: <strong>renomeação</strong> (<em>name mangling</em>)</td></tr>
-      </tbody>
-    </table>
-    <ul class="points">
-      <li>Java: o <strong>compilador proíbe</strong>. Python: a <strong>convenção pede</strong> ("somos todos adultos aqui")</li>
-      <li>Apertar a cerca: <code>__privado</code>, <code>@property</code> (só leitura) e <code>__slots__</code> (sem atributo novo)</li>
-      <li>Ganho: a classe <strong>muda por dentro</strong> sem quebrar quem a usa</li>
-    </ul>
+    <p class="payoff"><strong>Abstrair</strong> é recortar o essencial e ignorar o detalhe. Acesso: <strong>público</strong> (qualquer um), <strong>protegido</strong> (classe e filhas), <strong>privado</strong> (só a classe).</p>
   </section>
 
   <!-- 6 · herança e polimorfismo -->
-  <section class="slide" data-eyebrow="OO · herança e polimorfismo">
+  <section class="slide" data-eyebrow="OO · herança, polimorfismo e interface">
     <h2>Herança, <span class="accent">polimorfismo</span> e interface</h2>
     <div class="two-col">
       <div class="term">
@@ -131,20 +113,17 @@
         </div>
       </div>
       <div class="tree">
-        <span class="dim"># sobrescrita (override)</span><br>
-        a filha redefine o método; o Python escolhe <strong>em tempo de execução</strong><br>
+        <span class="dim"># herança</span><br>
+        a filha recebe o da mãe e acrescenta o seu: relação <strong>"é um"</strong><br>
         <br>
-        <span class="dim"># Python não tem sobrecarga</span><br>
-        mesmo nome: a <strong>última</strong> substitui a primeira<br>
-        <br>
-        <span class="dim"># duck typing</span><br>
-        polimorfismo <strong>sem herança</strong><br>
+        <span class="dim"># polimorfismo (sobrescrita)</span><br>
+        a filha redefine o método; a escolha é <strong>em tempo de execução</strong><br>
         <br>
         <span class="dim"># interface</span><br>
-        contrato: <strong>o que</strong>, não <strong>como</strong> (<code>abc</code>, <code>@abstractmethod</code>)
+        contrato: <strong>o que</strong>, não <strong>como</strong>
       </div>
     </div>
-    <p class="payoff">Herança cria <strong>acoplamento forte</strong>: só use se existir de verdade o <strong>"é um"</strong>.</p>
+    <p class="payoff">Herança cria <strong>acoplamento forte</strong>: só use se existir de verdade o <strong>"é um"</strong>. O polimorfismo é a cura do <code>else</code>.</p>
   </section>
 
   <!-- 7 · stack e heap (animado) -->
@@ -453,7 +432,7 @@ print(soma(3))</pre>
   <div class="hud-mid">
     <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
     <div class="hud-meta">
-      <span><span id="counterCurrent">01</span> / <span id="counterTotal">17</span> — <span id="eyebrowLabel">abertura</span></span>
+      <span><span id="counterCurrent">01</span> / <span id="counterTotal">16</span> — <span id="eyebrowLabel">abertura</span></span>
       <span class="hint">← → ou espaço: slides · P pausa a animação · , . etapas · T tema</span>
     </div>
   </div>

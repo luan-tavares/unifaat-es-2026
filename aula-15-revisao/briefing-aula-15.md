@@ -93,7 +93,7 @@ print(bruno.calcular_media())    # 4.0
 print(ana is bruno)              # False: dois objetos
 ```
 
-**Pegadinha clássica:** `self.notas = []` **dentro** do `__init__` dá uma lista para cada objeto. Se a lista fosse criada fora do construtor, na classe, ela seria **compartilhada** por todos.
+**Ponto de prova:** os dados do objeto nascem no **construtor**, e cada objeto recebe **os seus próprios valores**: a lista de notas da Ana não é a do Bruno. É o `self` que diz **de qual objeto** o método está falando.
 
 3.3 - Relacionamento entre objetos
 
@@ -114,98 +114,40 @@ Quanto aos números: **um para um** (turma e professor) ou **um para muitos** (t
 | **Herança** | Reaproveitar e especializar (relação **"é um"**) | Separa o **geral** do **específico** | `Item` é a mãe; `Pasta` e `Arquivo` são filhas |
 | **Polimorfismo** | A **mesma chamada** com comportamentos diferentes | Separa **o que se pede** de **como é feito** | `tamanho()` do arquivo x da pasta |
 
-3.5 - Encapsulamento: modificadores de acesso
+3.5 - Encapsulamento
 
-| Nível | Quem acessa | Java | Python |
-| --- | --- | --- | --- |
-| **Público** | Qualquer um | `public` | `self.nome` |
-| **Protegido** | A classe e as **filhas** | `protected` | `self._nome` (**só convenção**) |
-| **Privado** | Só a própria classe | `private` | `self.__nome` (**renomeação**) |
-
-Em Java **o compilador proíbe**; em Python **a convenção pede**. O privado do Python usa o ***name mangling***: `self.__filhos` vira `_Classe__filhos` por baixo dos panos. Não é um cofre: quem souber a regra ainda chega lá. A frase da aula: o Python é **orientado a objetos no modelo e permissivo na disciplina**. Para apertar a cerca existem o sublinhado duplo, a `property` e o `__slots__` (que **impede criar atributos novos**). Um cuidado: devolver a própria lista por um getter **vaza** a lista, porque quem recebe pode alterá-la.
+**Encapsulamento** é agrupar os dados e os métodos que trabalham com eles e **controlar o acesso**. Para isso basta a base dos **modificadores de acesso**: **público** (qualquer um usa, é a interface), **protegido** (a classe e as filhas) e **privado** (só a própria classe). O que é **detalhe interno** fica privado e o que é **serviço** fica público. O ganho: a regra fica com **um dono só** e a classe **muda por dentro sem quebrar quem a usa**. Duas pontas soltas: **devolver a lista interna vaza** a lista (quem a recebe pode alterá-la), e o Object Calisthenics diz **diga, não pergunte**: em vez de entregar o saldo para os outros decidirem, a conta tem o `sacar()`, com a regra dentro.
 
 ```python
 class Conta:
-    __slots__ = ("__saldo",)             # nenhum atributo novo é aceito
-
     def __init__(self, saldo):
-        self.__saldo = saldo             # privado
+        self.__saldo = saldo         # privado: só a classe mexe
 
-    @property
-    def saldo(self):                     # de fora, só leitura
-        return self.__saldo
-
-    def sacar(self, valor):              # o serviço, com a regra dentro
-        if valor > self.__saldo:
-            raise ValueError("saldo insuficiente")
-        self.__saldo -= valor
-
-
-conta = Conta(100)
-conta.sacar(30)
-print(conta.saldo)       # 70
-conta.saldo = 999        # AttributeError: a cerca está fechada
+    def sacar(self, valor):          # o serviço, com a regra dentro
+        if valor <= self.__saldo:
+            self.__saldo -= valor
 ```
-
-O ganho do encapsulamento: **a classe pode mudar por dentro sem quebrar quem a usa**.
 
 3.6 - Herança e polimorfismo
 
-Na **herança**, a filha recebe tudo o que a mãe tem e acrescenta o que é só dela; `super().__init__()` reaproveita o construtor da mãe. O aviso da aula: herança cria **acoplamento forte**, porque mudar a mãe muda todas as filhas.
+Na **herança**, a filha recebe tudo o que a mãe tem e acrescenta o que é só dela. O aviso da aula: herança cria **acoplamento forte**, porque mudar a mãe muda todas as filhas.
 
-No **polimorfismo**, a filha **sobrescreve** (*override*) o método da mãe e o Python escolhe qual executar **em tempo de execução**, olhando o objeto real. O sinal de que há polimorfismo é a **ausência de `if` perguntando o tipo**.
+No **polimorfismo**, a filha **sobrescreve** (*override*) o método da mãe, e a linguagem escolhe qual executar **em tempo de execução**, olhando o objeto real. O sinal de que há polimorfismo é a **ausência de `if` perguntando o tipo**: o chamador só pede, e cada objeto responde do seu jeito.
 
 ```python
-class Item:
-    def __init__(self, nome):
-        self.nome = nome
-
-
-class Arquivo(Item):
-    def __init__(self, nome, tamanho_bytes):
-        super().__init__(nome)
-        self.bytes = tamanho_bytes
-
-    def tamanho(self):
-        return self.bytes
-
-
-class Pasta(Item):
-    def __init__(self, nome):
-        super().__init__(nome)
-        self.filhos = []
-
+class Pasta(Item):                       # Pasta é um Item
     def tamanho(self):
         total = 0
         for filho in self.filhos:
             total = total + filho.tamanho()    # cada filho responde do seu jeito
         return total
-
-
-docs = Pasta("docs")
-docs.filhos.append(Arquivo("a.txt", 100))
-docs.filhos.append(Arquivo("b.txt", 20))
-print(docs.tamanho())    # 120
 ```
 
-Dois pontos de prova. **O Python não tem sobrecarga** (*overload*): se duas funções têm o mesmo nome, a última substitui a primeira (para variar os argumentos, usa-se valor padrão). Já o **duck typing** ("se anda como pato e grasna como pato, é um pato") faz polimorfismo **sem herança**: qualquer objeto com o método serve.
+A `Pasta` não pergunta se o filho é pasta ou arquivo: se amanhã existir um `Atalho`, ela continua funcionando sem mudar uma linha. É a mesma ideia que resolve o `else` do Object Calisthenics: **cada tipo carrega a sua resposta**.
 
 3.7 - Interface
 
-**Interface** é um **contrato**: diz **o que** precisa ser oferecido e não diz **como**. No conceito clássico, é só uma lista de métodos, **sem estado e sem implementação**. A analogia é a tomada: ela não sabe o que será ligado, e o aparelho não sabe de onde vem a energia, porque os dois seguem o mesmo formato de plugue. Em Python se escreve com a biblioteca `abc` (`ABC` e `@abstractmethod`) e a classe abstrata **não pode ser instanciada** (`TypeError`). Em Java, com a palavra `interface` e `implements`. Nos três pilares a abstração aparece **misturada** com outra coisa; **na interface ela aparece nua**, e por isso há quem a conte como quarto pilar.
-
-```python
-from abc import ABC, abstractmethod
-
-
-class Medivel(ABC):
-    @abstractmethod
-    def tamanho(self):
-        pass
-
-
-Medivel()     # TypeError: não instancia classe abstrata
-```
+**Interface** é um **contrato**: diz **o que** precisa ser oferecido e não diz **como**. No conceito clássico, é só uma lista de métodos, **sem estado e sem implementação**. A analogia é a tomada: ela não sabe o que será ligado, e o aparelho não sabe de onde vem a energia, porque os dois seguem o mesmo formato de plugue. Quem "assina" o contrato promete oferecer todos os métodos, e quem usa só precisa conhecer o contrato. Nos três pilares a abstração aparece **misturada** com outra coisa; **na interface ela aparece nua**, e por isso há quem a conte como quarto pilar.
 
 4 - Estruturas de dados (Aula 10)
 
@@ -668,8 +610,7 @@ repositório do professor
 9 - Pegadinhas de prova
 
 - **Classe x objeto:** a classe é o molde; o objeto é o dado criado dele. Ninguém "come a forma do bolo".
-- **Privado em Python:** não é um cofre; é renomeação (*name mangling*). Protegido (`_nome`) é só convenção.
-- **Sobrecarga:** o Python **não tem**; a última definição substitui a anterior.
+- **Encapsulamento:** dados privados e acesso pelos métodos; a classe muda por dentro sem quebrar quem a usa. Devolver a lista interna vaza a lista.
 - **Herança x composição:** "é um" é herança, "tem um" é composição.
 - **Lista x tupla:** a tupla é imutável, mas se guardar uma lista, a lista continua mutável por dentro.
 - **`b = a` com lista:** não copia; são dois nomes para o mesmo objeto (`is` dá `True`).
@@ -743,7 +684,7 @@ Marque mentalmente. O que ficar sem marca é o que estudar hoje.
 - Diferencio **"é um" (herança)** de **"tem um" (composição)**.
 - Explico **encapsulamento, herança e polimorfismo** com exemplo, e digo onde está a **abstração**.
 - Sei o que é **interface** e por que ela é a abstração "nua".
-- Sei que o **Python não tem sobrecarga**, que `_x` é convenção e `__x` é *name mangling*.
+- Explico o **encapsulamento** (dados privados, acesso pelos métodos) e por que ele permite mudar a classe por dentro.
 - Diferencio **primitivo de referência** e prevejo a saída de `b = a` com lista.
 - Explico **stack e heap**, onde vive cada coisa e por que o objeto sobrevive ao frame.
 - Ligo a **call stack** à **estrutura pilha** e explico a recursão que estoura.
@@ -767,7 +708,6 @@ Boa prova.
 
 Python Software Foundation — Tutorial de Python: Classes (https://docs.python.org/pt-br/3/tutorial/classes.html)
 Python Software Foundation — Tutorial de Python: Estruturas de dados (https://docs.python.org/pt-br/3/tutorial/datastructures.html)
-Python Software Foundation — Biblioteca padrão: `abc`, classes base abstratas (https://docs.python.org/pt-br/3/library/abc.html)
 Jeff Bay — Object Calisthenics, em The ThoughtWorks Anthology (Pragmatic Bookshelf, 2008)
 Debian — Manual de referência do Debian: gerenciamento de pacotes (https://www.debian.org/doc/manuals/debian-reference/)
 Linux man-pages — chmod(1), chown(1), ls(1) (https://man7.org/linux/man-pages/)
@@ -819,17 +759,17 @@ Misturar as alternativas? (x ) Sim (  ) Não
 
 
 QUESTÃO 3
-Sobre os modificadores de acesso em Python, é correto afirmar que:
+Sobre o encapsulamento, é correto afirmar que:
 
-A) `self._nome` é privado e o Python proíbe o acesso de fora, como o `private` do Java.
+A) É a técnica de deixar todos os dados públicos para que qualquer classe possa alterá-los.
 
-B) `self.__nome` é impossível de acessar de fora, sob qualquer circunstância.
+B) É o mesmo que herança: a classe filha recebe tudo o que a mãe tem.
 
-C) O Python não tem nenhum recurso para restringir acesso, então o encapsulamento é impossível.
+C) Serve para que o mesmo método se comporte de formas diferentes conforme o objeto que responde.
 
-D) `self._nome` é protegido apenas por convenção, e `self.__nome` é privado por renomeação (*name mangling*), o que dificulta mas não impede o acesso de quem conhece a regra.
+D) Agrupa os dados e os métodos que trabalham com eles e controla o acesso: o detalhe interno fica privado, o serviço fica público, e a classe pode mudar por dentro sem quebrar quem a usa.
 
-E) Em Python, todo atributo é privado por padrão.
+E) Só faz sentido quando existe uma interface, e sem ela nenhum dado pode ficar privado.
 
 Gabarito: D)
 
@@ -914,28 +854,17 @@ Misturar as alternativas? (x ) Sim (  ) Não
 
 
 QUESTÃO 8
-Considere o código:
+Duas variáveis, `a` e `b`, apontam para a mesma lista (`b = a`), e depois um item é acrescentado usando a variável `b`. O que se vê ao consultar `a`, e por quê?
 
-```python
-a = [1, 2]
-b = a
-b.append(3)
-c = a.copy()
-c.append(4)
-print(a, c, a is b, a is c)
-```
+A) `a` não muda, porque cada variável guarda uma cópia independente da lista.
 
-Qual é a saída?
+B) `a` não muda, porque listas são tipos primitivos e primitivos são sempre copiados.
 
-A) `[1, 2] [1, 2, 3, 4] False False`
+C) `a` também mostra o item novo: as duas variáveis guardam o mesmo endereço, e existe um só objeto (a lista) no heap.
 
-B) `[1, 2, 3] [1, 2, 3] True True`
+D) `a` passa a ficar vazia, porque a lista foi movida para `b`.
 
-C) `[1, 2, 3] [1, 2, 3, 4] True False`
-
-D) `[1, 2, 3, 4] [1, 2, 3, 4] True True`
-
-E) `[1, 2] [1, 2, 4] False False`
+E) O programa para com erro, porque duas variáveis não podem apontar para o mesmo objeto.
 
 Gabarito: C)
 
@@ -978,7 +907,7 @@ A) Trocar o `else` por `elif media < 6:`, mantendo a estrutura.
 
 B) Aninhar o `if` dentro de outro `if`, para o `else` ficar implícito.
 
-C) Criar uma segunda função com o mesmo nome, porque o Python aceita sobrecarga.
+C) Criar uma segunda função só para o caso reprovado e chamar as duas em sequência.
 
 D) Tirar o `return` e imprimir o resultado com `print`.
 

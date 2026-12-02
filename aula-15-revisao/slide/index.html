@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 15 — Revisão</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="../../assets/slide.css">
+<link rel="stylesheet" href="../../assets/slide-16x9.css">
+<link rel="stylesheet" href="../../assets/linux.css">
+<link rel="stylesheet" href="../../assets/memoria.css">
+<script src="../../assets/tema.js"></script>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar" aria-label="Miniaturas dos slides">
+  <a class="sidebar-back" href="../../index.html">← Voltar</a>
+</aside>
+
+<div class="deck" id="deck">
+
+  <!-- 1 · capa -->
+  <section class="slide" data-eyebrow="abertura">
+    <div class="cover-top" style="flex-direction:column;align-items:flex-start;gap:12px">
+      <span class="cover-uni">Engenharia de Software</span>
+      <span class="cover-sem">Unifaat 2026.2</span>
+    </div>
+    <h1><span class="cover-num">15</span> - Revisão</h1>
+    <p class="cover-prof">Prof. Luan Lourenço</p>
+  </section>
+
+  <!-- 2 · o que a prova cobra -->
+  <section class="slide" data-eyebrow="o que a prova cobra">
+    <h2>Revisão da prova: <span class="accent">Aulas 07 a 14</span></h2>
+    <table class="data-table">
+      <thead><tr><th>bloco</th><th>aulas</th><th>o que cai</th></tr></thead>
+      <tbody>
+        <tr><td><strong>OO e pilares</strong></td><td>08 e 09</td><td>classe x objeto, <code>self</code>, encapsulamento, herança, polimorfismo, interface</td></tr>
+        <tr><td><strong>Estruturas de dados</strong></td><td>10</td><td>referência, <strong>stack e heap</strong>, lista, tupla, dict, pilha, fila, árvore, grafo, custo</td></tr>
+        <tr><td><strong>Object Calisthenics</strong></td><td>11</td><td>reconhecer cada uma das 7 regras no código</td></tr>
+        <tr><td><strong>Gerenciador de dependências</strong></td><td>07 e 14</td><td>árvore de dependências, <code>apt</code>, <code>update</code> x <code>upgrade</code></td></tr>
+        <tr><td><strong>chmod e chown</strong></td><td>14</td><td><strong>o cálculo</strong>: 4, 2 e 1 por trio</td></tr>
+        <tr><td><strong>Git em equipe</strong></td><td>05 e 12</td><td>clone, pull, fork e Pull Request</td></tr>
+      </tbody>
+    </table>
+    <p class="payoff">A prova cobra <strong>entender o porquê</strong>. A conta aparece em um lugar só: o <strong>chmod</strong>.</p>
+  </section>
+
+  <!-- 3 · objeto -->
+  <section class="slide" data-eyebrow="OO · classe e objeto">
+    <h2>Classe é o <span class="accent">molde</span>, objeto é o <span class="accent">dado</span></h2>
+    <div class="two-col">
+      <div class="tree">
+        <span class="dim"># classe (o molde)</span><br>
+        define <strong>propriedades</strong> (o que o objeto <strong>tem</strong>)<br>
+        e <strong>métodos</strong> (o que o objeto <strong>faz</strong>)<br>
+        <br>
+        <span class="dim"># objeto = instância</span><br>
+        criado do molde, com <strong>os seus</strong> valores<br>
+        <br>
+        <span class="dim"># self</span><br>
+        aponta para o objeto que chamou o método
+      </div>
+      <div class="term">
+        <div class="term-bar">
+          <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+          <span class="term-path">aluno.py</span>
+        </div>
+        <div class="term-body">
+          <div class="term-line"><span class="cmd">class Aluno:</span></div>
+          <div class="term-line"><span class="cmd">    def __init__(self, nome):</span></div>
+          <div class="term-line"><span class="cmd">        self.nome = nome</span></div>
+          <div class="term-line"><span class="cmd">        self.notas = []</span> <span class="comment"># uma lista por objeto</span></div>
+          <div class="term-line"><span class="cmd">ana = Aluno("Ana")</span></div>
+          <div class="term-line"><span class="cmd">bruno = Aluno("Bruno")</span></div>
+          <div class="term-line"><span class="cmd">print(ana is bruno)</span> <span class="comment"># False</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="payoff"><strong>"É um"</strong> é herança. <strong>"Tem um"</strong> é composição.</p>
+  </section>
+
+  <!-- 4 · pilares -->
+  <section class="slide" data-eyebrow="OO · os três pilares">
+    <h2>Os <span class="accent">três pilares</span> e a abstração dentro de cada um</h2>
+    <table class="data-table">
+      <thead><tr><th>pilar</th><th>em uma frase</th><th>abstração embutida</th><th>exemplo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Encapsulamento</strong></td><td>agrupar dados e métodos e <strong>controlar o acesso</strong> (privado por dentro, público por fora)</td><td>interface x implementação</td><td><code>sacar()</code> por fora, <code>__saldo</code> por dentro</td></tr>
+        <tr><td><strong>Herança</strong></td><td>reaproveitar e especializar: <strong>"é um"</strong></td><td>geral x específico</td><td><code>Pasta</code> e <code>Arquivo</code> herdam de <code>Item</code></td></tr>
+        <tr><td><strong>Polimorfismo</strong></td><td><strong>mesma chamada</strong>, comportamentos diferentes</td><td>o que se pede x como é feito</td><td><code>tamanho()</code> do arquivo e da pasta</td></tr>
+      </tbody>
+    </table>
+    <p class="payoff"><strong>Abstrair</strong> é recortar o essencial e ignorar o detalhe. Acesso: <strong>público</strong> (qualquer um), <strong>protegido</strong> (classe e filhas), <strong>privado</strong> (só a classe).</p>
+  </section>
+
+  <!-- 6 · herança e polimorfismo -->
+  <section class="slide" data-eyebrow="OO · herança, polimorfismo e interface">
+    <h2>Herança, <span class="accent">polimorfismo</span> e interface</h2>
+    <div class="two-col">
+      <div class="term">
+        <div class="term-bar">
+          <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+          <span class="term-path">pasta.py</span>
+        </div>
+        <div class="term-body">
+          <div class="term-line"><span class="cmd">class Pasta(Item):</span> <span class="comment"># Pasta é um Item</span></div>
+          <div class="term-line"><span class="cmd">    def tamanho(self):</span></div>
+          <div class="term-line"><span class="cmd">        total = 0</span></div>
+          <div class="term-line"><span class="cmd">        for filho in self.filhos:</span></div>
+          <div class="term-line"><span class="cmd">            total += filho.tamanho()</span> <span class="comment"># sem if de tipo</span></div>
+          <div class="term-line"><span class="cmd">        return total</span></div>
+        </div>
+      </div>
+      <div class="tree">
+        <span class="dim"># herança</span><br>
+        a filha recebe o da mãe e acrescenta o seu: relação <strong>"é um"</strong><br>
+        <br>
+        <span class="dim"># polimorfismo (sobrescrita)</span><br>
+        a filha redefine o método; a escolha é <strong>em tempo de execução</strong><br>
+        <br>
+        <span class="dim"># interface</span><br>
+        contrato: <strong>o que</strong>, não <strong>como</strong>
+      </div>
+    </div>
+    <p class="payoff">Herança cria <strong>acoplamento forte</strong>: só use se existir de verdade o <strong>"é um"</strong>. O polimorfismo é a cura do <code>else</code>.</p>
+  </section>
+
+  <!-- 7 · stack e heap (animado) -->
+  <section class="slide" data-eyebrow="stack e heap">
+    <h2><span class="accent">Stack</span> e <span class="accent">heap</span>: onde vivem primitivos e referências</h2>
+    <div class="w-anim" data-anim data-n="6" data-dur="3400" data-hold="5400" data-print="4" data-labels="chama criar()|primitivo|referência|return|sobrevive|coletor de lixo">
+      <div class="mem">
+        <div class="mem-col">
+          <h4>stack<small>frames das chamadas · LIFO · somem com a função</small></h4>
+          <div class="mem-pilha">
+            <div class="mem-fr c1"><b>main()</b>
+              <div class="mem-var"><span>turma</span><span class="mem-val"><em class="xf" data-from="0" data-to="2">?</em><em class="xf mem-end" data-from="3" data-to="4">0x1A</em><em class="xf" data-from="5">None</em></span></div>
+            </div>
+            <div class="mem-fr c2 rev" data-from="0" data-to="2" data-at="0"><b>criar()</b>
+              <div class="mem-var rev" data-from="1" data-to="2" data-at="1"><span>idade</span><em>19</em></div>
+              <div class="mem-var rev" data-from="2" data-to="2" data-at="2"><span>notas</span><em class="mem-end">0x1A</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="mem-col">
+          <h4>heap<small>objetos · achados por endereço · vivem enquanto alguém aponta</small></h4>
+          <div class="mem-heap">
+            <div class="mem-obj rev" data-from="2" data-to="4" data-at="2 4"><span class="mem-end">0x1A</span><span>[7, 9]</span><small>list</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="w-capbox">
+        <div class="w-cap" data-at="0"><code>turma = criar()</code> <span class="dim"># chamar a função <strong>empilha</strong> um frame na stack</span></div>
+        <div class="w-cap" data-at="1"><code>idade = 19</code> <span class="dim"># <strong>primitivo</strong>: o valor mora direto no frame</span></div>
+        <div class="w-cap" data-at="2"><code>notas = [7, 9]</code> <span class="dim"># o nome fica na stack; a lista nasce no <strong>heap</strong>; o frame guarda só o <strong>endereço</strong></span></div>
+        <div class="w-cap" data-at="3"><code>return notas</code> <span class="dim"># o frame criar() é <strong>desempilhado</strong> e some; turma recebe o endereço 0x1A</span></div>
+        <div class="w-cap" data-at="4"><span class="dim">o frame morreu, mas a lista <strong>continua no heap</strong>: turma ainda aponta para ela</span></div>
+        <div class="w-cap" data-at="5"><code>turma = None</code> <span class="dim"># ninguém mais aponta para 0x1A: o <strong>coletor de lixo</strong> libera o objeto</span></div>
+      </div>
+    </div>
+    <p class="payoff"><strong>Primitivo</strong>: o valor no próprio frame. <strong>Referência</strong>: o <strong>endereço</strong> no frame, o objeto no <strong>heap</strong>. Em Python, todo objeto vive no heap.</p>
+  </section>
+
+  <!-- 8 · call stack = pilha (animado) -->
+  <section class="slide" data-eyebrow="call stack = estrutura pilha">
+    <h2>A <span class="accent">call stack</span> é a <span class="accent">pilha</span> aplicada às chamadas</h2>
+    <div class="w-anim" data-anim data-n="9" data-dur="2600" data-hold="5400" data-print="4" data-labels="main|soma(3)|soma(2)|soma(1)|soma(0)|retorna 1|retorna 3|retorna 6|fim">
+      <div class="mem">
+        <div class="mem-col">
+          <h4>código<small>recursão: a função chama a si mesma</small></h4>
+          <pre class="mem-code">def soma(n):
+    if n == 0:
+        return 0
+    return n + soma(n - 1)
+
+print(soma(3))</pre>
+          <div class="mem-ops">
+            <div data-at="1 2 3 4"><strong>empilhar</strong> = chamar a função</div>
+            <div class="pop" data-at="5 6 7 8"><strong>desempilhar</strong> = a função retorna</div>
+          </div>
+          <div class="mem-seq"><b>entram</b><span class="rev" data-from="1">3</span><span class="rev" data-from="2">2</span><span class="rev" data-from="3">1</span><span class="rev" data-from="4">0</span></div>
+          <div class="mem-seq"><b>saem</b><span class="rev" data-from="5">0</span><span class="rev" data-from="6">1</span><span class="rev" data-from="7">2</span><span class="rev" data-from="8">3</span></div>
+        </div>
+        <div class="mem-col">
+          <h4>call stack<small>o topo é a função em execução</small></h4>
+          <div class="mem-pilha">
+            <div class="mem-fr c1" data-at="0 8"><b>main()</b></div>
+            <div class="mem-fr c2 rev" data-from="1" data-to="7" data-at="1 7"><b>soma(3)</b><div class="mem-var"><span>n</span><em>3</em></div></div>
+            <div class="mem-fr c3 rev" data-from="2" data-to="6" data-at="2 6"><b>soma(2)</b><div class="mem-var"><span>n</span><em>2</em></div></div>
+            <div class="mem-fr c4 rev" data-from="3" data-to="5" data-at="3 5"><b>soma(1)</b><div class="mem-var"><span>n</span><em>1</em></div></div>
+            <div class="mem-fr c5 rev" data-from="4" data-to="4" data-at="4"><b>soma(0)</b><div class="mem-var"><span>n</span><em>0</em></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="w-capbox">
+        <div class="w-cap" data-at="0"><code>print(soma(3))</code> <span class="dim"># a pilha começa só com o <strong>main()</strong></span></div>
+        <div class="w-cap" data-at="1"><span class="dim">chamar <strong>empilha</strong>: soma(3) vai para o topo e fica esperando soma(2)</span></div>
+        <div class="w-cap" data-at="2"><span class="dim">soma(2) empilha por cima; soma(3) segue esperando</span></div>
+        <div class="w-cap" data-at="3"><span class="dim">soma(1) empilha: a pilha cresce enquanto <code>n</code> não chega a 0</span></div>
+        <div class="w-cap" data-at="4"><code>if n == 0</code> <span class="dim"># <strong>condição de parada</strong>: devolve 0 sem chamar ninguém. Pilha cheia</span></div>
+        <div class="w-cap" data-at="5"><span class="dim">retornar <strong>desempilha</strong>: soma(0) sai primeiro (LIFO); soma(1) = 1 + 0 = <strong>1</strong></span></div>
+        <div class="w-cap" data-at="6"><span class="dim">soma(1) sai; soma(2) = 2 + 1 = <strong>3</strong></span></div>
+        <div class="w-cap" data-at="7"><span class="dim">soma(2) sai; soma(3) = 3 + 3 = <strong>6</strong></span></div>
+        <div class="w-cap" data-at="8"><span class="dim">soma(3) sai e a pilha volta ao main(): <code>print</code> mostra <strong>6</strong>. Entrou 3, 2, 1, 0; saiu 0, 1, 2, 3</span></div>
+      </div>
+    </div>
+    <p class="payoff">Sem a condição de parada a pilha não para de crescer e <strong>estoura</strong>: <code>RecursionError</code> (<em>stack overflow</em>).</p>
+  </section>
+
+  <!-- 9 · estruturas -->
+  <section class="slide" data-eyebrow="estruturas de dados">
+    <h2>Estruturas de dados e o <span class="accent">custo</span> de ler e escrever</h2>
+    <table class="data-table">
+      <thead><tr><th>estrutura</th><th>regra</th><th>ler</th><th>escrever</th><th>o preço</th></tr></thead>
+      <tbody>
+        <tr><td><strong>lista</strong></td><td>ordenada, <strong>mutável</strong></td><td>posição: O(1)</td><td>fim: O(1); início: O(n)</td><td>achar por valor: O(n)</td></tr>
+        <tr><td><strong>tupla</strong></td><td><strong>imutável</strong>; serve de chave</td><td>posição: O(1)</td><td>não existe</td><td>"alterar" cria outra</td></tr>
+        <tr><td><strong>dicionário</strong></td><td>chave → valor (<em>hash</em>)</td><td>chave: O(1)</td><td>chave: O(1)</td><td>memória; por valor: O(n)</td></tr>
+        <tr><td><strong>pilha</strong></td><td><strong>LIFO</strong> (Ctrl+Z, call stack)</td><td>topo: O(1)</td><td>topo: O(1)</td><td>fundo: O(n)</td></tr>
+        <tr><td><strong>fila</strong></td><td><strong>FIFO</strong> (impressão, requisições)</td><td>ponta: O(1)</td><td>pontas: O(1) com <code>deque</code></td><td><code>pop(0)</code> em lista: O(n)</td></tr>
+        <tr><td><strong>árvore</strong></td><td><strong>um pai</strong> por nó (arquivos, HTML)</td><td>1 passo por nível</td><td>mover e adicionar: O(1)</td><td>buscar sem caminho: O(n)</td></tr>
+        <tr><td><strong>grafo</strong></td><td>nós e arestas; <strong>pode ter ciclo</strong></td><td>vizinhos: O(1)</td><td>ligar: O(1)</td><td>"estão ligados?": O(grau)</td></tr>
+      </tbody>
+    </table>
+    <p class="payoff">Leitura e escrita são <strong>antagônicas</strong>. A <strong>árvore é um grafo com regras a mais</strong>; no Git, o commit é o nó e o <strong>merge tem dois pais</strong> (um DAG).</p>
+  </section>
+
+  <!-- 9 · calisthenics -->
+  <section class="slide" data-eyebrow="object calisthenics">
+    <h2>Object Calisthenics: os <span class="accent">7 pontos</span></h2>
+    <table class="data-table">
+      <thead><tr><th>#</th><th>ponto</th><th>jeito ruim</th><th>jeito bom</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Um nível de indentação</strong></td><td>hadouken: <code>if</code> dentro de <code>if</code></td><td><strong>fail first</strong>, extrair método</td></tr>
+        <tr><td>2</td><td><strong>Sem <code>else</code></strong></td><td>escada <code>if</code>/<code>elif</code>/<code>else</code></td><td>retorno antecipado, valor padrão, polimorfismo</td></tr>
+        <tr><td>3</td><td><strong>Obsessão por primitivos</strong></td><td><code>float</code> solto para nota</td><td><code>Nota</code> com a regra dentro</td></tr>
+        <tr><td>4</td><td><strong>Coleção de primeira classe</strong></td><td>lista solta circulando</td><td><code>Turma</code>, dona da lista</td></tr>
+        <tr><td>5</td><td><strong>Um ponto por linha</strong> (Demeter)</td><td><code>tf.pai.pai.pai.nome</code></td><td><code>tf.disco()</code></td></tr>
+        <tr><td>6</td><td><strong>Sem getters e setters</strong></td><td>pergunta o saldo e decide fora</td><td><strong>diga</strong>: <code>conta.sacar(30)</code></td></tr>
+        <tr><td>7</td><td><strong>Entidades pequenas</strong></td><td>classe com 5 variáveis</td><td>até <strong>2 variáveis</strong> de instância</td></tr>
+      </tbody>
+    </table>
+    <p class="payoff">As sete são <strong>modularização</strong>. É <strong>exercício</strong>, não lei.</p>
+  </section>
+
+  <!-- 10 · dependências -->
+  <section class="slide" data-eyebrow="dependências · apt">
+    <h2>Gerenciador de pacotes: <span class="accent">a árvore de dependências</span></h2>
+    <div class="two-col">
+      <div class="tree">
+        <span class="dim"># você pede um programa só</span><br>
+        <code>sudo apt install git</code><br>
+        <br>
+        <span class="dim"># ele baixa a árvore inteira</span><br>
+        git<br>
+        ├── libc6<br>
+        ├── libcurl (HTTPS)<br>
+        ├── zlib1g (compactar)<br>
+        └── perl, git-man...<br>
+        <br>
+        <span class="dim"># e guarda o registro para atualizar e remover</span>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>comando</th><th>o que faz</th></tr></thead>
+        <tbody>
+          <tr><td><code>apt update</code></td><td>atualiza a <strong>lista</strong> (catálogo). Não muda programa</td></tr>
+          <tr><td><code>apt upgrade</code></td><td><strong>instala as versões novas</strong> do que já está instalado</td></tr>
+          <tr><td><code>apt install</code></td><td>instala o pacote e as dependências que faltam</td></tr>
+          <tr><td><code>apt autoremove</code></td><td>tira dependências que ninguém usa</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="payoff"><strong>Primeiro update, depois upgrade.</strong> O <strong>hash</strong> (muda se 1 byte mudar) mostra o que mudou e <strong>barra arquivo adulterado</strong>.</p>
+  </section>
+
+  <!-- 11 · famílias e erros -->
+  <section class="slide" data-eyebrow="dependências · famílias e erros">
+    <h2>Gerenciadores: <span class="accent">do sistema</span> e <span class="accent">da linguagem</span></h2>
+    <div class="two-col">
+      <table class="data-table">
+        <thead><tr><th>gerenciador</th><th>família</th></tr></thead>
+        <tbody>
+          <tr><td><code>apt</code> (<code>.deb</code>)</td><td>Debian, Ubuntu</td></tr>
+          <tr><td><code>dnf</code> (<code>.rpm</code>)</td><td>Red Hat, Fedora</td></tr>
+          <tr><td><code>pacman</code></td><td>Arch</td></tr>
+          <tr><td><code>brew</code> / <code>winget</code> / <code>choco</code></td><td>macOS / Windows</td></tr>
+          <tr><td><code>pip</code>, <code>npm</code>, <code>composer</code></td><td>da <strong>linguagem</strong> (bibliotecas do projeto)</td></tr>
+        </tbody>
+      </table>
+      <table class="data-table">
+        <thead><tr><th>erro</th><th>causa e solução</th></tr></thead>
+        <tbody>
+          <tr><td><code>Permission denied</code> no <code>apt install</code></td><td>faltou o <strong><code>sudo</code></strong></td></tr>
+          <tr><td><code>Unable to locate package</code> ou 404</td><td>catálogo velho: <strong><code>sudo apt update</code></strong> antes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="payoff">O gerenciador do <strong>sistema</strong> cuida dos <strong>programas</strong>; o da <strong>linguagem</strong>, das <strong>bibliotecas do projeto</strong>. Quem programa tende a escolher a <strong>distro pelo gerenciador</strong>.</p>
+  </section>
+
+  <!-- 12 · chmod: o cálculo -->
+  <section class="slide" data-eyebrow="chmod · o cálculo">
+    <h2>chmod: <span class="accent">r = 4, w = 2, x = 1</span></h2>
+    <div class="two-col">
+      <table class="data-table">
+        <thead><tr><th>trio</th><th>conta</th><th>nº</th></tr></thead>
+        <tbody>
+          <tr><td><code>rwx</code></td><td>4 + 2 + 1</td><td><strong>7</strong></td></tr>
+          <tr><td><code>rw-</code></td><td>4 + 2</td><td><strong>6</strong></td></tr>
+          <tr><td><code>r-x</code></td><td>4 + 1</td><td><strong>5</strong></td></tr>
+          <tr><td><code>r--</code></td><td>4</td><td><strong>4</strong></td></tr>
+          <tr><td><code>---</code></td><td>0</td><td><strong>0</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="tree">
+        <span class="dim"># -rwxr-xr--  →  três trios: dono, grupo, outros</span><br>
+        rwx → 4+2+1 = <strong>7</strong><br>
+        r-x → 4+1 = <strong>5</strong><br>
+        r-- → <strong>4</strong><br>
+        <br>
+        <span class="dim"># junte na ordem</span><br>
+        <code>chmod 754 arquivo</code><br>
+        <br>
+        <span class="dim"># o contrário: 640</span><br>
+        6=4+2 → <code>rw-</code> · 4 → <code>r--</code> · 0 → <code>---</code><br>
+        <code>rw-r-----</code>
+      </div>
+    </div>
+    <p class="payoff">Ordem sempre <strong>dono, grupo, outros</strong>. Cada letra é <strong>um bit</strong> (<code>rwx</code> = <code>111</code>).</p>
+  </section>
+
+  <!-- 13 · chmod: exercícios e chown -->
+  <section class="slide" data-eyebrow="chmod · exercícios e chown">
+    <h2>chmod: <span class="accent">resolva sem olhar</span>. E o <span class="accent">chown</span></h2>
+    <table class="data-table">
+      <thead><tr><th>pedido</th><th>conta</th><th>resultado</th></tr></thead>
+      <tbody>
+        <tr><td><code>rwxr-x--x</code> em número</td><td>7, 5, 1</td><td><strong>751</strong></td></tr>
+        <tr><td><code>644</code> em letras</td><td>6=4+2, 4, 4</td><td><code>rw-r--r--</code></td></tr>
+        <tr><td><code>644</code> + <code>chmod u+x</code></td><td>dono 6+1=7</td><td><strong>744</strong></td></tr>
+        <tr><td><code>775</code> + <code>chmod g-w</code></td><td>grupo 7-2=5</td><td><strong>755</strong></td></tr>
+        <tr><td><code>755</code> + <code>chmod o-rwx</code></td><td>outros = 0</td><td><strong>750</strong></td></tr>
+        <tr><td>chave SSH privada: só o dono lê e escreve</td><td>6, 0, 0</td><td><strong>600</strong></td></tr>
+      </tbody>
+    </table>
+    <table class="data-table">
+      <thead><tr><th>chown</th><th>efeito</th></tr></thead>
+      <tbody>
+        <tr><td><code>sudo chown luan:dev deploy.sh</code></td><td>muda o <strong>dono e o grupo</strong></td></tr>
+        <tr><td><code>sudo chown :dev deploy.sh</code></td><td>muda <strong>só o grupo</strong></td></tr>
+        <tr><td><code>sudo chown -R luan:luan projetos</code></td><td>em <strong>tudo dentro</strong> da pasta (devolve o que o <code>sudo</code> criou como root)</td></tr>
+      </tbody>
+    </table>
+    <p class="payoff"><strong>chmod</strong> muda o que se pode <strong>fazer</strong>; <strong>chown</strong> muda quem é o <strong>dono</strong>. Em diretório: <code>r</code> lista, <code>w</code> cria e apaga, <code>x</code> entra. <code>chmod -R 777</code> é <strong>brecha</strong>.</p>
+  </section>
+
+  <!-- 15 · git: clone, pull, fork -->
+  <section class="slide" data-eyebrow="git · clone, pull e fork">
+    <h2>Clone, pull e <span class="accent">fork</span></h2>
+    <div class="two-col">
+      <table class="data-table">
+        <thead><tr><th>comando</th><th>quando</th></tr></thead>
+        <tbody>
+          <tr><td><code>git clone</code></td><td><strong>primeira vez</strong>: baixa tudo e cria a pasta</td></tr>
+          <tr><td><code>git pull</code></td><td><strong>dia a dia</strong>: traz os commits novos</td></tr>
+          <tr><td><code>git push</code></td><td>envia os seus commits</td></tr>
+        </tbody>
+      </table>
+      <table class="data-table">
+        <thead><tr><th></th><th>fork</th><th>clone</th></tr></thead>
+        <tbody>
+          <tr><td><strong>onde</strong></td><td>no <strong>GitHub</strong>, conta → conta</td><td>GitHub → sua máquina</td></tr>
+          <tr><td><strong>é do Git?</strong></td><td><strong>não</strong> (botão do GitHub)</td><td>sim</td></tr>
+          <tr><td><strong>gera</strong></td><td>repositório <strong>seu</strong> na nuvem</td><td>pasta local</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="payoff">O repositório é do professor: <code>push</code> direto dá <strong>403</strong>. Por isso o <strong>fork</strong>.</p>
+  </section>
+
+  <!-- 16 · git: PR -->
+  <section class="slide" data-eyebrow="git · origin, upstream e Pull Request">
+    <h2>Do fork ao <span class="accent">Pull Request</span></h2>
+    <div class="two-col">
+      <div class="term">
+        <div class="term-bar">
+          <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+          <span class="term-path">unifaat-es-2026/</span>
+        </div>
+        <div class="term-body">
+          <div class="term-line comment"># clona o SEU fork (origin)</div>
+          <div class="term-line"><span class="prompt">$</span> <span class="cmd">git clone git@github.com:SEU-USUARIO/unifaat-es-2026.git</span></div>
+          <div class="term-line comment"># o do professor, só para ler</div>
+          <div class="term-line"><span class="prompt">$</span> <span class="cmd">git remote add upstream git@github.com:luan-tavares/unifaat-es-2026.git</span></div>
+          <div class="term-line comment"># sync: aulas novas, sem merge sujo</div>
+          <div class="term-line"><span class="prompt">$</span> <span class="cmd">git pull --ff-only upstream main</span></div>
+          <div class="term-line comment"># galho próprio, envia ao SEU fork</div>
+          <div class="term-line"><span class="prompt">$</span> <span class="cmd">git switch -c RA-tf-NN</span></div>
+          <div class="term-line"><span class="prompt">$</span> <span class="cmd">git push -u origin RA-tf-NN</span></div>
+        </div>
+      </div>
+      <ul class="points">
+        <li><code>origin</code> = <strong>seu fork</strong> (escreve). <code>upstream</code> = <strong>professor</strong> (lê)</li>
+        <li><strong>PR</strong> é um <strong>pedido</strong>: "professor, puxe o meu galho". Não altera nada sozinho</li>
+        <li>PR <strong>não é comando do Git</strong>: é do <strong>GitHub</strong>, aberto no site depois do <code>push</code></li>
+        <li><strong>base</strong> = para onde (professor, <code>main</code>); <strong>head</strong> = de onde (seu fork, seu galho)</li>
+        <li>Na disciplina o PR <strong>nunca é mesclado</strong>: é a <strong>entrega</strong></li>
+      </ul>
+    </div>
+    <p class="payoff">Treino de cálculo e dissertativas: <strong>briefing da Aula 15</strong>. <strong>Boa prova.</strong></p>
+  </section>
+
+  <!-- 17 · TF -->
+  <section class="slide" data-eyebrow="TF 15">
+    <h2>TF 15: <span class="accent">o simulado</span></h2>
+    <ul class="points">
+      <li><strong>O que é:</strong> o simulado da prova (Aulas 07 a 14): <strong>20 objetivas</strong> (a letra) e <strong>7 dissertativas</strong> (texto corrido). Resolva <strong>sem consultar</strong></li>
+      <li><strong>Entrega:</strong> fork, branch <code>RA-tf-15</code>, diretório <code>tf15-RA-nome/</code> com o <code>.md</code> preenchido, e <strong>Pull Request</strong> aberto no site do GitHub</li>
+      <li><strong>O TF só é válido se o PR aparecer</strong> na lista de Pull requests do professor. <code>push</code> sem PR não é entrega</li>
+      <li>Depois de entregar, treine no <strong>simulado interativo</strong> (botão <code>simulado →</code> da timeline): ele corrige na hora</li>
+    </ul>
+    <p class="body-text">Descrição completa do TF (README):
+    <a href="https://github.com/luan-tavares/unifaat-es-2026/tree/main/aula-15-revisao" target="_blank" rel="noopener noreferrer"><code>https://github.com/luan-tavares/unifaat-es-2026/tree/main/aula-15-revisao</code></a></p>
+    <p class="payoff">Prazo: <strong>a definir</strong> (o professor informa em aula).</p>
+  </section>
+
+</div>
+
+<nav class="hud">
+  <button id="prevBtn" aria-label="Slide anterior">‹</button>
+  <div class="hud-mid">
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hud-meta">
+      <span><span id="counterCurrent">01</span> / <span id="counterTotal">16</span> — <span id="eyebrowLabel">abertura</span></span>
+      <span class="hint">← → ou espaço: slides · P pausa a animação · , . etapas · T tema</span>
+    </div>
+  </div>
+  <button id="nextBtn" aria-label="Próximo slide">›</button>
+</nav>
+
+<script src="../../assets/linux.js"></script>
+<script src="../../assets/slide.js"></script>
+<script src="../../assets/slide-16x9.js"></script>
+</body>
+</html>

@@ -205,17 +205,17 @@ E) O `update` só funciona no Windows, e o `upgrade` só no Linux.
 
 ### Questão 12
 
-Ao tentar rodar `pip install requests` no Python do sistema do Ubuntu, aparece `externally-managed-environment`. Para trabalhar corretamente, o que se deve fazer, e o que vai para o Git?
+Ao executar `sudo apt install git`, o que o gerenciador de pacotes faz, e por que isso é melhor do que baixar tudo na mão?
 
-A) Rodar `sudo chmod 777` no Python do sistema e repetir o comando; a pasta `.venv` vai para o Git.
+A) Baixa só o programa `git` e deixa o usuário instalar manualmente as bibliotecas de que ele precisa.
 
-B) Desinstalar o Python do sistema; o `requirements.txt` não vai para o Git.
+B) Instala o `git` sem conferir versões, porque o catálogo não guarda nenhuma informação sobre dependências.
 
-C) Usar `pip` com `sudo` para sobrescrever; vai para o Git a pasta `.venv` inteira.
+C) Substitui o kernel do sistema por uma versão compatível com o `git`.
 
-D) Criar e ativar um ambiente virtual (`python3 -m venv .venv` e `source .venv/bin/activate`) e instalar dentro dele; o `requirements.txt` (a receita) vai para o Git e a `.venv` (o prato pronto) vai para o `.gitignore`.
+D) Baixa o `git` e toda a sua árvore de dependências, nas versões que combinam, a partir de um repositório confiável, e guarda o registro para atualizar ou remover depois, sem sujeira.
 
-E) Trocar de distro, porque o `pip` só funciona no Arch; nada vai para o Git.
+E) Só funciona se antes for rodado `chmod 777` no diretório `/usr/bin`.
 
 **Sua resposta:** (uma letra, de A a E)
 

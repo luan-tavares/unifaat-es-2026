@@ -28,7 +28,7 @@ Esta aula não traz conteúdo novo. Ela amarra as **Aulas 07 a 14** para a **pro
 | **Orientação a objetos e os pilares** | 08 e 09 | **Alto**: é o coração do bimestre |
 | **Estruturas de dados** | 10 | **Alto** |
 | **Object Calisthenics** | 11 | **Médio**: saber reconhecer cada regra no código |
-| **Gerenciador de dependências** | 07 e 14 | **Alto**: apt, pip, venv, requirements |
+| **Gerenciador de dependências** | 07 e 14 | **Alto**: árvore de dependências, `apt`, `update` x `upgrade`, famílias |
 | **chmod e chown, com o cálculo** | 14 | **Alto**: cai com conta |
 | **Git: clone, pull, fork e Pull Request** | 05 e 12 | **Alto**: o conceito, não só o comando |
 
@@ -38,7 +38,7 @@ O caminho é o da ordem do semestre: objetos, pilares, estruturas, calistenia, d
 
 | Aula | Tema | A ideia que fica |
 | --- | --- | --- |
-| **07** | Python | Linguagem é ferramenta; `venv` e `requirements.txt` isolam dependências |
+| **07** | Python | Linguagem é ferramenta; o `PATH`; algoritmos (conversão e ordenação) |
 | **08** | Objetos | Classe é o molde, objeto é o dado criado dele; `self` e construtor |
 | **09** | Pilares | Encapsulamento, herança e polimorfismo; interface é a abstração nua |
 | **10** | Estruturas de dados | Tipo, estrutura, referência; lista, tupla, dict, pilha, fila, árvore, grafo |
@@ -434,43 +434,12 @@ Fora do Linux: **Homebrew** (`brew`) no macOS; **winget** (já vem no Windows) e
 
 O gerenciador **do sistema** (`apt`, `dnf`) cuida dos **programas**. O gerenciador **da linguagem** cuida das **bibliotecas do seu projeto**: `pip` (Python, bibliotecas no **PyPI**), `npm` (JavaScript) e `composer` (PHP). A lógica é a mesma: você **declara o que precisa** e ele resolve a árvore inteira.
 
-6.5 - Ambiente virtual, `requirements.txt` e Git
-
-O problema: o projeto A precisa da versão 1 de uma biblioteca e o B precisa da versão 2; instaladas no mesmo lugar, **uma sobrescreve a outra** ("na minha máquina funciona"). O Ubuntu recente **recusa** o `pip install` direto no Python do sistema com o erro **`externally-managed-environment`**, porque o próprio sistema usa esse Python.
-
-O **`venv`** é uma **pasta dentro do projeto** que funciona como um Python particular, com interpretador e bibliotecas próprios. É o princípio de isolamento da virtualização (Aula 02), em escala mínima: sem máquina virtual, só uma pasta. Ativar o venv coloca a pasta de binários do ambiente **na frente do `PATH`**, e por isso o `python` passa a ser o do projeto.
-
-```bash
-# Cria o ambiente numa pasta oculta chamada .venv.
-python3 -m venv .venv
-
-# Ativa: o prompt passa a mostrar (.venv) e o PATH aponta para .venv/bin.
-source .venv/bin/activate
-
-# Instala a biblioteca SÓ dentro deste ambiente.
-pip install requests
-
-# Gera a lista com as versões exatas (a RECEITA).
-pip freeze > requirements.txt
-
-# Em outra máquina, com um venv novo ativo, recria o mesmo ambiente.
-pip install -r requirements.txt
-
-# Sai do ambiente.
-deactivate
-```
-
-O `requirements.txt` é a **receita** e a pasta `.venv` é o **prato pronto**: **versiona-se a receita, não o prato**. A `.venv` vai para o `.gitignore` (é pesada e só funciona na máquina onde nasceu); o `requirements.txt` **vai para o repositório**. No Windows a pasta de binários se chama `Scripts` (no Linux é `bin`).
-
-6.6 - Erros que a prova gosta de cobrar
+6.5 - Erros que a prova gosta de cobrar
 
 | Mensagem ou sintoma | Causa | Solução |
 | --- | --- | --- |
 | `Permission denied` ao rodar `apt install` | Faltou o `sudo` | `sudo apt install ...` |
 | `Unable to locate package` ou erro 404 | Catálogo desatualizado | `sudo apt update` antes |
-| `externally-managed-environment` | `pip` direto no Python do sistema | Criar e ativar um `venv` |
-| `ModuleNotFoundError` após clonar o projeto | Dependências não instaladas | venv novo + `pip install -r requirements.txt` |
-| Subiu a `.venv` para o GitHub | Faltou o `.gitignore` | Colocar `.venv` no `.gitignore` |
 
 7 - Linux: permissões, chmod e chown (Aula 14)
 
@@ -710,7 +679,6 @@ repositório do professor
 - **Árvore x grafo:** a árvore é um grafo sem ciclos e com um pai por nó; o Git é um DAG.
 - **Calistenia:** as regras são **exercício**, não lei; "sem `else`" não proíbe decisão, empurra para guarda, valor padrão ou polimorfismo.
 - **`update` x `upgrade`:** `update` atualiza o **catálogo**; `upgrade` atualiza os **programas**.
-- **Receita x prato:** `requirements.txt` vai para o Git; `.venv` vai para o `.gitignore`.
 - **`chmod` x `chown`:** o primeiro muda **permissões**; o segundo muda o **dono**.
 - **Ordem do chmod:** dono, grupo, outros. `chmod 741` não é `chmod 147`.
 - **Fork x clone:** fork é no GitHub (conta para conta); clone é GitHub para a máquina.
@@ -784,7 +752,6 @@ Marque mentalmente. O que ficar sem marca é o que estudar hoje.
 - Reconheço as **sete regras do Object Calisthenics** num trecho de código.
 - Explico a **árvore de dependências** e o que o gerenciador de pacotes faz por mim.
 - Diferencio `apt update` de `apt upgrade` e sei a **ordem** e o papel do **hash**.
-- Explico **venv, `requirements.txt` e `.gitignore`** (receita x prato) e o erro `externally-managed-environment`.
 - **Calculo o chmod** nos dois sentidos (letras para número e número para letras) e resolvo `u+x`, `g-w`, `o-rwx`.
 - Sei a **ordem dono, grupo, outros** e o que `r`, `w`, `x` significam em **diretório**.
 - Uso o **chown** (`usuário:grupo`, `-R`, `sudo`) e sei quando ele é necessário.
@@ -792,7 +759,7 @@ Marque mentalmente. O que ficar sem marca é o que estudar hoje.
 
 13 - Conclusão
 
-O bimestre foi uma escada. Primeiro, o **objeto**: dados e comportamento juntos, criados de um molde pelo construtor. Depois, os **pilares**: esconder com o encapsulamento, reaproveitar com a herança, variar com o polimorfismo, e a abstração costurando os três até aparecer nua na interface. A seguir, as **estruturas de dados**: tipo e estrutura, valor x referência, lista, tupla e dicionário, e pilha, fila, árvore e grafo construídos por cima, sempre com a pergunta "o que lê rápido, o que escreve rápido, e qual é o preço?". O **Object Calisthenics** treinou o código para ser modular. Do lado do ambiente, o **gerenciador de dependências** (do sistema e da linguagem) resolve a árvore inteira, o **venv** isola e o **requirements.txt** reproduz; as **permissões** se calculam somando 4, 2 e 1 por trio, e o `chown` decide quem é o dono. E, por fim, o **Git em equipe**: clone para começar, pull para atualizar, fork para ter um repositório seu, e Pull Request para pedir que o professor puxe o seu galho.
+O bimestre foi uma escada. Primeiro, o **objeto**: dados e comportamento juntos, criados de um molde pelo construtor. Depois, os **pilares**: esconder com o encapsulamento, reaproveitar com a herança, variar com o polimorfismo, e a abstração costurando os três até aparecer nua na interface. A seguir, as **estruturas de dados**: tipo e estrutura, valor x referência, lista, tupla e dicionário, e pilha, fila, árvore e grafo construídos por cima, sempre com a pergunta "o que lê rápido, o que escreve rápido, e qual é o preço?". O **Object Calisthenics** treinou o código para ser modular. Do lado do ambiente, o **gerenciador de dependências** (do sistema e da linguagem) resolve a árvore inteira, com `update` antes de `upgrade`; as **permissões** se calculam somando 4, 2 e 1 por trio, e o `chown` decide quem é o dono. E, por fim, o **Git em equipe**: clone para começar, pull para atualizar, fork para ter um repositório seu, e Pull Request para pedir que o professor puxe o seu galho.
 
 Boa prova.
 
@@ -800,9 +767,7 @@ Boa prova.
 
 Python Software Foundation — Tutorial de Python: Classes (https://docs.python.org/pt-br/3/tutorial/classes.html)
 Python Software Foundation — Tutorial de Python: Estruturas de dados (https://docs.python.org/pt-br/3/tutorial/datastructures.html)
-Python Software Foundation — venv: criação de ambientes virtuais (https://docs.python.org/pt-br/3/library/venv.html)
 Python Software Foundation — Biblioteca padrão: `abc`, classes base abstratas (https://docs.python.org/pt-br/3/library/abc.html)
-PEP 668 — Marking Python base environments as "externally managed" (https://peps.python.org/pep-0668/)
 Jeff Bay — Object Calisthenics, em The ThoughtWorks Anthology (Pragmatic Bookshelf, 2008)
 Debian — Manual de referência do Debian: gerenciamento de pacotes (https://www.debian.org/doc/manuals/debian-reference/)
 Linux man-pages — chmod(1), chown(1), ls(1) (https://man7.org/linux/man-pages/)
@@ -1045,17 +1010,17 @@ Misturar as alternativas? (x ) Sim (  ) Não
 
 
 QUESTÃO 12
-Ao tentar rodar `pip install requests` no Python do sistema do Ubuntu, aparece `externally-managed-environment`. Para trabalhar corretamente, o que se deve fazer, e o que vai para o Git?
+Ao executar `sudo apt install git`, o que o gerenciador de pacotes faz, e por que isso é melhor do que baixar tudo na mão?
 
-A) Rodar `sudo chmod 777` no Python do sistema e repetir o comando; a pasta `.venv` vai para o Git.
+A) Baixa só o programa `git` e deixa o usuário instalar manualmente as bibliotecas de que ele precisa.
 
-B) Desinstalar o Python do sistema; o `requirements.txt` não vai para o Git.
+B) Instala o `git` sem conferir versões, porque o catálogo não guarda nenhuma informação sobre dependências.
 
-C) Usar `pip` com `sudo` para sobrescrever; vai para o Git a pasta `.venv` inteira.
+C) Substitui o kernel do sistema por uma versão compatível com o `git`.
 
-D) Criar e ativar um ambiente virtual (`python3 -m venv .venv` e `source .venv/bin/activate`) e instalar dentro dele; o `requirements.txt` (a receita) vai para o Git e a `.venv` (o prato pronto) vai para o `.gitignore`.
+D) Baixa o `git` e toda a sua árvore de dependências, nas versões que combinam, a partir de um repositório confiável, e guarda o registro para atualizar ou remover depois, sem sujeira.
 
-E) Trocar de distro, porque o `pip` só funciona no Arch; nada vai para o Git.
+E) Só funciona se antes for rodado `chmod 777` no diretório `/usr/bin`.
 
 Gabarito: D)
 

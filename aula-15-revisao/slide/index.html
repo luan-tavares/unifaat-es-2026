@@ -38,7 +38,7 @@
         <tr><td><strong>OO e pilares</strong></td><td>08 e 09</td><td>classe x objeto, <code>self</code>, encapsulamento, herança, polimorfismo, interface</td></tr>
         <tr><td><strong>Estruturas de dados</strong></td><td>10</td><td>referência, <strong>stack e heap</strong>, lista, tupla, dict, pilha, fila, árvore, grafo, custo</td></tr>
         <tr><td><strong>Object Calisthenics</strong></td><td>11</td><td>reconhecer cada uma das 7 regras no código</td></tr>
-        <tr><td><strong>Gerenciador de dependências</strong></td><td>07 e 14</td><td><code>apt</code>, <code>pip</code>, <code>venv</code>, <code>requirements.txt</code></td></tr>
+        <tr><td><strong>Gerenciador de dependências</strong></td><td>07 e 14</td><td>árvore de dependências, <code>apt</code>, <code>update</code> x <code>upgrade</code></td></tr>
         <tr><td><strong>chmod e chown</strong></td><td>14</td><td><strong>o cálculo</strong>: 4, 2 e 1 por trio</td></tr>
         <tr><td><strong>Git em equipe</strong></td><td>05 e 12</td><td>clone, pull, fork e Pull Request</td></tr>
       </tbody>
@@ -295,9 +295,9 @@ print(soma(3))</pre>
     <p class="payoff"><strong>Primeiro update, depois upgrade.</strong> O <strong>hash</strong> (muda se 1 byte mudar) mostra o que mudou e <strong>barra arquivo adulterado</strong>.</p>
   </section>
 
-  <!-- 11 · famílias e venv -->
-  <section class="slide" data-eyebrow="dependências · famílias, pip e venv">
-    <h2>Do sistema e da linguagem: <span class="accent">venv</span> e <span class="accent">requirements.txt</span></h2>
+  <!-- 11 · famílias e erros -->
+  <section class="slide" data-eyebrow="dependências · famílias e erros">
+    <h2>Gerenciadores: <span class="accent">do sistema</span> e <span class="accent">da linguagem</span></h2>
     <div class="two-col">
       <table class="data-table">
         <thead><tr><th>gerenciador</th><th>família</th></tr></thead>
@@ -309,23 +309,15 @@ print(soma(3))</pre>
           <tr><td><code>pip</code>, <code>npm</code>, <code>composer</code></td><td>da <strong>linguagem</strong> (bibliotecas do projeto)</td></tr>
         </tbody>
       </table>
-      <div class="term">
-        <div class="term-bar">
-          <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
-          <span class="term-path">projeto/</span>
-        </div>
-        <div class="term-body">
-          <div class="term-line comment"># ambiente isolado dentro do projeto</div>
-          <div class="term-line"><span class="prompt">$</span> <span class="cmd">python3 -m venv .venv</span></div>
-          <div class="term-line"><span class="prompt">$</span> <span class="cmd">source .venv/bin/activate</span></div>
-          <div class="term-line comment"># a receita (vai para o Git)</div>
-          <div class="term-line"><span class="prompt">$</span> <span class="cmd">pip freeze &gt; requirements.txt</span></div>
-          <div class="term-line comment"># recria em outra máquina</div>
-          <div class="term-line"><span class="prompt">$</span> <span class="cmd">pip install -r requirements.txt</span></div>
-        </div>
-      </div>
+      <table class="data-table">
+        <thead><tr><th>erro</th><th>causa e solução</th></tr></thead>
+        <tbody>
+          <tr><td><code>Permission denied</code> no <code>apt install</code></td><td>faltou o <strong><code>sudo</code></strong></td></tr>
+          <tr><td><code>Unable to locate package</code> ou 404</td><td>catálogo velho: <strong><code>sudo apt update</code></strong> antes</td></tr>
+        </tbody>
+      </table>
     </div>
-    <p class="payoff"><code>requirements.txt</code> é a <strong>receita</strong> (Git); <code>.venv</code> é o <strong>prato</strong> (<code>.gitignore</code>). <code>externally-managed-environment</code> pede um venv.</p>
+    <p class="payoff">O gerenciador do <strong>sistema</strong> cuida dos <strong>programas</strong>; o da <strong>linguagem</strong>, das <strong>bibliotecas do projeto</strong>. Quem programa tende a escolher a <strong>distro pelo gerenciador</strong>.</p>
   </section>
 
   <!-- 12 · chmod: o cálculo -->

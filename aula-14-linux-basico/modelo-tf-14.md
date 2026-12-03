@@ -18,62 +18,162 @@ Rode cada comando, cole a saída e explique o que ela mostra.
 ### 1.1 · `uname -a`
 
 ```text
-(cole a saída aqui)
+(Linux DESKTOP-IGA337A 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux)
 ```
 
-![print do uname -a](p1-1-uname.png)
+![print do uname -a](p1-1-uname.png)!
 
-**Explicação:** (qual é o kernel em uso e qual é o nome da máquina?)
+**Explicação:** 
+Kernel em uso: 6.18.58.1-microsoft-standard-WSL2 e Nome da máquina (hostname): DESKTOP-IGA337A
 
 ### 1.2 · `id`
 
 ```text
-(cole a saída aqui)
+(uid=1000(andre) gid=1000(andre) groups=1000(andre),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users))
 ```
 
-![print do id](p1-2-id.png)
+![print do id](p1-2-id.png)!
 
-**Explicação:** (qual é o seu usuário e em quais grupos você está? O que o grupo `sudo` permite?)
+**Explicação:** 
+O usuário atual é andre, identificado por uid=1000(andre). O usuário andre pertence aos seguintes grupos:
+- andre (grupo principal)
+- adm
+- cdrom
+- sudo
+- dip
+- plugdev
+- users
 
 ### 1.3 · `which git curl unzip`
 
 ```text
-(cole a saída aqui)
+(/usr/bin/git
+ /usr/bin/curl)
 ```
 
-![print do which git curl unzip](p1-3-which.png)
+![print do which git curl unzip](p1-3-which.png)!
 
-**Explicação:** (em que diretório está cada binário? Se algum não apareceu, o que isso significa e como instalar?)
+**Explicação:** 
+Os resultados indicam que os dois programas estão instalados nos seguintes diretórios:
+1. Git
+- Caminho: /usr/bin/git
+- Diretório: /usr/bin
+2. Curl
+- Caminho: /usr/bin/curl
+- Diretório: /usr/bin
+ Se caso algum não aparecer significa que o programa provavelmente não está instalado ou não está disponível na variável de ambiente PATH.
+ Como instalar no Ubuntu (WSL2): 
+ - Atualize a lista de pacotes: sudo apt update
+ - Instale o Git: sudo apt install git -y
+ - Instale o Curl: sudo apt install curl -y
+ Como verificar novamente:
+ which git
+ which curl
+
 
 ### 1.4 · `echo $PATH`
 
 ```text
-(cole a saída aqui)
+(/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files/WindowsApps/MicrosoftCorporationII.WindowsSubsystemForLinux_3.0.5.0_x64__8wekyb3d8bbwe:/mnt/c/Windows/system32:/mnt/c/Windows:/mnt/c/Windows/System32/Wbem:/mnt/c/Windows/System32/WindowsPowerShell/v1.0/:/mnt/c/Windows/System32/OpenSSH/:/mnt/c/Program Files/Git/cmd:/mnt/c/Program Files/WSL/:/mnt/c/Users/SONY/AppData/Local/Programs/Python/Launcher/:/mnt/c/Users/SONY/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/SONY/AppData/Local/Programs/Microsoft VS Code/bin:/snap/bin)
 ```
 
-![print do echo $PATH](p1-4-path.png)
+![print do echo $PATH](p1-4-path.png)!
 
-**Explicação:** (quantos diretórios há no PATH? Qual vem primeiro e por que a ordem importa?)
+**Explicação:** 
+Existem 22 diretórios no total.
+O primeiro diretório é: /usr/local/sbin
+A ordem importa porque o Linux procura os programas seguindo a sequência dos diretórios definidos no PATH. Quando você executa um comando, o sistema procura o executável no primeiro diretório e continua procurando nos seguintes até encontrá-lo.
 
 ### 1.5 · `ls -la ~`
 
 ```text
-(cole a saída aqui; não precisa copiar o conteúdo de nenhum arquivo)
+(total 24
+drwxrwxrwx 1 andre andre   512 Dec  1 00:44 .
+drwxrwxrwx 1 andre andre   512 Nov 11 20:55 ..
+drwxrwxrwx 1 andre andre   512 Dec  2 19:05 .git
+-rwxrwxrwx 1 andre andre   219 Nov 11 20:55 .gitignore
+-rwxrwxrwx 1 andre andre  3091 Nov 11 20:55 README.md
+drwxrwxrwx 1 andre andre   512 Dec  1 00:44 assets
+drwxrwxrwx 1 andre andre   512 Nov 11 20:55 aula-01-so-terminal
+drwxrwxrwx 1 andre andre   512 Nov 11 20:55 aula-02-wsl-virtualizacao
+drwxrwxrwx 1 andre andre   512 Nov 11 20:55 aula-03-linguagem-de-maquina
+drwxrwxrwx 1 andre andre   512 Nov 11 20:55 aula-04-versionamento-git
+drwxrwxrwx 1 andre andre   512 Nov 11 20:55 aula-05-git-github
+drwxrwxrwx 1 andre andre   512 Nov 11 20:55 aula-06-revisao
+drwxrwxrwx 1 andre andre   512 Nov 11 20:55 aula-07-python
+drwxrwxrwx 1 andre andre   512 Nov 11 20:55 aula-08-oop
+drwxrwxrwx 1 andre andre   512 Nov 11 20:55 aula-09-pilares
+drwxrwxrwx 1 andre andre   512 Nov 11 20:55 aula-10-estrutura-de-dados
+drwxrwxrwx 1 andre andre   512 Nov 11 20:55 aula-11-object-calisthenics
+drwxrwxrwx 1 andre andre   512 Nov 11 21:43 aula-12-branches-fork-pr
+drwxrwxrwx 1 andre andre   512 Nov 24 19:17 aula-13-arquitetura-de-software
+drwxrwxrwx 1 andre andre   512 Dec  2 21:14 aula-14-linux-basico
+drwxrwxrwx 1 andre andre   512 Nov 11 20:55 git-fluxo
+-rwxrwxrwx 1 andre andre 19540 Dec  1 00:44 index.html
+drwxrwxrwx 1 andre andre   512 Nov 11 20:55 src)
 ```
 
-![print do ls -la ~](p1-5-ls.png)
+![print do ls -la ~](p1-5-ls.png)!
 
-**Explicação:** (escolha **dois** dot files ou dot folders da lista e diga para que servem. Escolha **um** item e leia as suas permissões letra por letra: dono, grupo e outros.)
+**Explicação:** 
+Dois dot files/dot folders:
+- .git: armazena o histórico, commits e branches do repositório Git.
+- .gitignore: define quais arquivos e pastas o Git deve ignorar.
+Permissões do arquivo .gitignore:
+Permissão: -rwxrwxrwx
+- Dono (andre): leitura (r), escrita (w) e execução (x).
+- Grupo (andre): leitura (r), escrita (w) e execução (x).
+- Outros: leitura (r), escrita (w) e execução (x).
+O símbolo - indica que é um arquivo comum.
 
 ### 1.6 · `apt-cache depends git`
 
 ```text
-(cole a saída aqui)
+(git
+  Depends: libc6
+  Depends: libcurl3t64-gnutls
+  Depends: libexpat1
+  Depends: libpcre2-8-0
+  Depends: zlib1g
+  Depends: perl
+  Depends: liberror-perl
+  Depends: git-man
+  Depends: git-man
+  Breaks: bash-completion
+  Breaks: <cogito>
+  Breaks: dgit
+  Breaks: git-buildpackage
+  Breaks: <git-el>
+  Breaks: <gitosis>
+  Breaks: gitpkg
+  Breaks: guilt
+  Breaks: openssh-client
+  Breaks: stgit
+  Breaks: stgit-contrib
+  Recommends: ca-certificates
+  Recommends: patch
+  Recommends: less
+  Recommends: <ssh-client>
+    openssh-client
+  Suggests: gettext-base
+  Suggests: git-doc
+  Suggests: git-email
+  Suggests: git-gui
+  Suggests: gitk
+  Suggests: gitweb
+  Suggests: git-cvs
+  Suggests: git-svn)
 ```
 
-![print do apt-cache depends git](p1-6-apt-depends.png)
+![print do apt-cache depends git](p1-6-apt-depends.png)!
 
-**Explicação:** (cite **três** dependências do git e diga para que serve cada uma. Por que o gerenciador de pacotes traz todas de uma vez?)
+**Explicação:** 
+Três dependências do Git e suas funções:
+- libc6: biblioteca essencial do sistema Linux, necessária para executar programas.
+- libcurl3t64-gnutls: biblioteca utilizada para transferências de dados pela internet, como comunicação com servidores remotos.
+- zlib1g: biblioteca responsável pela compactação e descompactação de dados.
+Por que o gerenciador de pacotes traz todas de uma vez?
+Porque o Git depende dessas bibliotecas e ferramentas para funcionar corretamente. O gerenciador de pacotes identifica e instala automaticamente todas as dependências necessárias, garantindo o funcionamento do programa.
 
 ---
 
@@ -100,14 +200,27 @@ ls -l deploy.sh
 **Saídas:**
 
 ```text
-(cole aqui a saída de TODOS os comandos acima, na ordem)
+(total 4
+-rw-r--r-- 1 andre andre 17 Dec  2 21:33 deploy.sh)
 ```
 
-![print das permissões](p2-permissoes.png)
+![print das permissões](p2-permissoes.png)!
 
-**Explicação:** (1) por que o primeiro `./deploy.sh` deu `Permission denied`? (2) o que o `chmod u+x`
-mudou, em letras, no `ls -l`? (3) leia as permissões de `644`, `755` e `600` (dono, grupo e outros) e
-diga **quando** se usa cada uma. (4) por que a chave SSH privada exige `600`?)
+**Explicação:** 
+Por que o primeiro ./deploy.sh deu Permission denied?
+Porque o arquivo não tinha permissão de execução (x), impedindo que fosse executado diretamente.
+
+O que o chmod u+x mudou?
+Adicionou a permissão de execução (x) para o dono do arquivo. O ls -l passou de:
+-rw-r--r-- para -rwxr--r--.
+
+Permissões 644, 755 e 600:
+- 644 (rw-r--r--): dono pode ler e escrever; grupo e outros podem apenas ler. Usada em arquivos comuns.
+- 755 (rwxr-xr-x): dono pode ler, escrever e executar; grupo e outros podem ler e executar. Usada em scripts e diretórios públicos.
+- 600 (rw-------): somente o dono pode ler e escrever. Usada em arquivos privados e sensíveis.
+
+Por que a chave SSH privada exige 600?
+Porque contém informações confidenciais de autenticação. A permissão 600 impede que outros usuários leiam ou modifiquem a chave, protegendo o acesso remoto.
 
 ---
 
@@ -130,11 +243,32 @@ which tree
 **Saídas:**
 
 ```text
-(cole aqui a saída dos comandos acima, na ordem)
+[sudo: authenticate] Password:
+Hit:1 http://archive.ubuntu.com/ubuntu resolute InRelease
+Get:2 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:3 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [935 kB]
+Get:6 http://archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [208 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Components [110 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [433 kB]
+Get:9 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [771 kB]
+Get:10 http://archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [140 kB]...
 ```
 
-![print do apt](p3-apt.png)
+![print do apt](p3-apt.png)!
 
-**Explicação:** (1) qual é a diferença entre `apt update` e `apt upgrade`, e por que a ordem importa?
-(2) do que o `tree` depende, segundo o `apt-cache depends`? (3) em que diretório o binário foi
-instalado? (4) o que mudou no segundo `which tree`, depois do `remove`?)
+**Explicação:** 
+Diferença entre apt update e apt upgrade:
+- apt update: atualiza a lista de pacotes disponíveis nos repositórios.
+- apt upgrade: atualiza os programas instalados para suas versões mais recentes.
+A ordem importa porque primeiro é necessário atualizar a lista de pacotes para depois instalar as atualizações disponíveis.
+
+Do que o tree depende?
+O comando apt-cache depends tree mostra as bibliotecas e os pacotes necessários para o funcionamento do tree, como libc6.
+
+Em que diretório o binário foi instalado?
+Normalmente em /usr/bin/tree, dentro do diretório /usr/bin.
+
+O que mudou no segundo which tree, depois do remove?
+Antes, o comando mostrava /usr/bin/tree. Depois da remoção, não encontrou mais o executável, indicando que o programa foi desinstalado.

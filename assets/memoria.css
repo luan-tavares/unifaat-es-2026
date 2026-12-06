@@ -1,0 +1,41 @@
+/* Animações da Aula 15 (Stack e heap, call stack). Reusa o motor linux.js (.on / .hot por etapa),
+   o .rev, as legendas .w-cap e as cores .c1..c6 do linux.css. Só variáveis de slide.css. */
+
+.mem{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; align-items:stretch; }
+.mem-col{ border:2px solid var(--rule); border-radius:12px; padding:10px 12px; background: var(--bg-raised);
+  display:flex; flex-direction:column; gap:8px; min-width:0; }
+.mem-col > h4{ margin:0; font-family: var(--font-mono); font-size:1rem; letter-spacing:.1em; text-transform:uppercase; color: var(--ink); }
+.mem-col > h4 small{ display:block; margin-top:2px; font-size:.78rem; letter-spacing:.02em; text-transform:none; font-weight:400; color: var(--muted-2); }
+
+/* pilha: a base é a de baixo; os espaços dos frames ficam reservados (sem pulo) */
+.mem-pilha{ display:flex; flex-direction:column-reverse; gap:7px; flex:1; justify-content:flex-start; }
+.mem-fr{ border:2.5px solid var(--cor); border-radius:10px; background: var(--surface); padding:5px 12px; transition: background .4s ease; }
+.mem-fr.hot{ background: color-mix(in srgb, var(--cor) 16%, var(--surface)); }
+.mem-fr > b{ display:block; font-family: var(--font-mono); font-size:.95rem; color: var(--cor); letter-spacing:.04em; }
+.mem-var{ display:flex; gap:12px; align-items:baseline; font-family: var(--font-mono); font-size:1.05rem; line-height:1.4; }
+.mem-var > span:first-child{ color: var(--muted-2); min-width:4.2em; }
+.mem-var em{ font-style:normal; font-weight:700; }
+.mem-val{ display:grid; }
+.mem-val > *{ grid-area: 1 / 1; }
+.mem-end{ color: var(--lx-4); border:1.5px solid var(--lx-4); border-radius:6px; padding:0 7px; }
+
+/* heap: objetos soltos, achados pelo endereço */
+.mem-heap{ display:flex; flex-direction:column; gap:10px; flex:1; }
+.mem-obj{ --cor: var(--lx-4); display:flex; align-items:center; gap:14px; border:2.5px solid var(--cor); border-radius:10px;
+  background: var(--surface); padding:9px 14px; font-family: var(--font-mono); font-size:1.15rem; transition: background .4s ease, opacity .6s ease; }
+.mem-obj.hot{ background: color-mix(in srgb, var(--cor) 16%, var(--surface)); }
+.mem-obj small{ margin-left:auto; font-size:.8rem; color: var(--muted-2); }
+.mem-obj .mem-end{ font-weight:700; }
+
+/* código e a estrutura pilha (slide da call stack) */
+.mem-code{ margin:0; font-family: var(--font-mono); font-size:1.05rem; line-height:1.5; white-space:pre; background: var(--surface);
+  border:2px solid var(--rule); border-radius:8px; padding:8px 12px; }
+.mem-ops{ display:flex; flex-direction:column; gap:6px; font-family: var(--font-mono); font-size:1rem; }
+.mem-ops > div{ border:2px solid var(--rule); border-radius:8px; padding:4px 10px; background: var(--surface); transition: background .4s ease, border-color .4s ease; }
+.mem-ops > div.hot{ border-color: var(--lx-2); background: color-mix(in srgb, var(--lx-2) 14%, var(--surface)); }
+.mem-ops > div.hot.pop{ border-color: var(--lx-3); background: color-mix(in srgb, var(--lx-3) 14%, var(--surface)); }
+.mem-seq{ display:flex; gap:8px; align-items:center; font-family: var(--font-mono); font-size:1.05rem; }
+.mem-seq > b{ flex:none; width:5.2em; color: var(--muted-2); font-weight:700; }
+.mem-seq > span{ border:2px solid var(--rule); border-radius:6px; padding:0 9px; background: var(--surface); font-weight:700; }
+
+@media (max-width: 640px){ .mem{ grid-template-columns: 1fr; } }

@@ -2,7 +2,7 @@
 
 Nome: Marcus Vinícius Teophilo Ottoni
 RA: 6326127
-GitHub: (link do seu perfil, ex.: https://github.com/maria-silva)
+GitHub: https://github.com/MarcusTOttoni
 
 > Resolva **sem consultar** (é treino para a prova, que é escrita no papel). Nas objetivas, escreva a **letra** da alternativa que você escolheu. Nas dissertativas, escreva em **texto corrido, com as suas palavras** (nas contas, mostre o raciocínio). Apague as linhas entre parênteses ao responder. Não altere os enunciados.
 
